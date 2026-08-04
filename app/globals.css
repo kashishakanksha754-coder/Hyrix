@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-navy-700 antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  @apply bg-orange/20 text-navy-800;
+}
+
+.section-eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full border border-orange/30 bg-orange/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-orange-dark;
+}
+
+.container-hyrix {
+  @apply mx-auto w-full max-w-[1200px] px-6;
+}
+
+.card-base {
+  @apply rounded-card border border-surface-border bg-white shadow-soft;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-btn bg-orange px-5 py-3 text-sm font-semibold text-white shadow-soft transition-all duration-200 hover:bg-orange-dark hover:shadow-softLg active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-btn border border-navy-700/15 bg-white px-5 py-3 text-sm font-semibold text-navy-700 transition-all duration-200 hover:border-navy-700/30 hover:bg-surface-muted active:scale-[0.98];
+}
+
+.btn-ghost-dark {
+  @apply inline-flex items-center justify-center gap-2 rounded-btn border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/10 active:scale-[0.98];
+}
