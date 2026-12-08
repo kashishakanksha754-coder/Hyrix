@@ -1,0 +1,22 @@
+{
+  "audio_id": 437397347333402,
+  "trace_id": "ebdf7256-af6b-4588-a525-bf6ce614672f",
+  "status": "finish",
+  "audio_url": "https://media.pixverse.ai/pixverse/audio/tts/437397347333402.mp3",
+  "duration": 6,
+  "file_size": 85148,
+  "format": "mp3",
+  "sample_rate": 44100,
+  "bitrate": 128000,
+  "channel": 1,
+  "voice": {
+    "voice_id": "minimax_english_trustworth_man",
+    "provider_voice_id": "English_Trustworth_Man",
+    "name": "Trustworthy Man",
+    "provider": "minimax"
+  },
+  "model": "speech-2.8-hd",
+  "language_code": "en",
+  "credits": 1,
+  "local_path": "/private/tmp/claude-501/-Users-kashish-hyrix-new-website--ak/accdf231-dc03-4e6f-9098-82e92f9621f5/scratchpad/raw/vo-finale.mp3"
+}

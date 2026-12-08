@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYRIX · Cover v5 · The Hiring Machine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --violet:#6E62FF; --violet2:#8C7CFF; --violetD:#5B4FE6; --orchid:#B57BD8;
+    --coral:#F0875F; --ink:#0E0C1A; --paper:#F7F6F1; --muted:#4A475E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  /* paper grain on the off-white side only */
+  .copy::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  .cover{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);height:100vh;min-height:620px}
+
+  /* ---------- left: the poster type ---------- */
+  .copy{position:relative;display:flex;flex-direction:column;padding:clamp(22px,3.6vh,36px) clamp(28px,4.2vw,68px) clamp(20px,3.4vh,34px)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;position:relative}
+  .brand .mk{height:30px;width:auto}
+  .brand .wm{height:17px;width:auto}
+  .copy-main{margin:auto 0;padding:3vh 0;position:relative}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow i{width:9px;height:9px;background:var(--coral);display:block}
+  h1{font-weight:700;font-size:min(4.95vw,8.6vh,80px);line-height:1;letter-spacing:-.045em;margin-top:clamp(14px,2.4vh,24px)}
+  h1 .ln{display:block;overflow:hidden;padding:0 .08em .07em 0;margin-bottom:-.07em}
+  h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+  h1 .ln:nth-child(2)>span{animation-delay:.08s}
+  h1 .ln:nth-child(3)>span{animation-delay:.16s}
+  h1 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:var(--violet);letter-spacing:-.01em;font-size:1.14em;line-height:.8}
+  .sub{font-size:clamp(15px,1.2vw,17.5px);line-height:1.56;max-width:30em;margin-top:clamp(14px,2.6vh,26px);color:#3A374D;font-weight:450}
+  .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 12px;margin-top:clamp(18px,3.4vh,34px)}
+  .btn{display:inline-flex;align-items:center;gap:11px;height:50px;padding:0 22px;border-radius:999px;font:600 15px/1 Montserrat,sans-serif;text-decoration:none;transition:transform .18s ease,background-color .18s ease,color .18s ease;white-space:nowrap}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--ink);color:var(--paper);padding-left:10px}
+  .btn-primary .play{width:32px;height:32px;border-radius:50%;background:var(--coral);display:grid;place-items:center}
+  .btn-primary:hover{background:#26223d}
+  .btn-ghost{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .silent{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .silent:hover{color:var(--ink)}
+  .legend{position:relative;display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid rgba(14,12,26,.16);padding-top:13px;font-size:11.5px;font-weight:600;color:#5A576E}
+  .legend b{font-variant-numeric:tabular-nums;color:var(--violet);margin-right:5px;font-weight:700}
+  .legend .end b{color:var(--coral)}
+  .fade{opacity:0;transform:translateY(10px);animation:fade .7s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes rise{to{transform:none}}
+  @keyframes fade{to{opacity:1;transform:none}}
+
+  /* ---------- right: the violet panel + machine ---------- */
+  .panel{position:relative;background:var(--violet);overflow:hidden;display:flex;flex-direction:column;color:var(--paper)}
+  .panel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 26px 0;min-height:52px;position:relative;z-index:2}
+  .hint{font-size:12.5px;font-weight:600;line-height:1.45;max-width:36em;min-height:2.9em}
+  .hint b{font-weight:800;letter-spacing:.06em}
+  .tag{flex:none;border:1px solid rgba(247,246,241,.55);padding:4px 9px 3px;border-radius:999px;letter-spacing:.14em;text-transform:uppercase;font-size:9.5px;font-weight:700}
+  .stage{flex:1;min-height:0;padding:6px 22px 0;position:relative}
+  .stage svg{width:100%;height:100%;display:block;overflow:visible}
+  .log{height:96px;position:relative;z-index:2;padding:16px 28px 0;color:var(--ink);font-size:12px;font-weight:500}
+  .log-h{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+  .log ol{list-style:none}
+  .log li{display:grid;grid-template-columns:62px 1fr auto;gap:10px;line-height:19px;white-space:nowrap;overflow:hidden;border-top:1px solid rgba(14,12,26,.14)}
+  .log li:first-child{animation:fade .45s ease forwards}
+  .log time{font-variant-numeric:tabular-nums;opacity:.65}
+  .log span{overflow:hidden;text-overflow:ellipsis}
+  .log em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+
+  /* svg bits */
+  .st{cursor:pointer;outline:none}
+  .st:focus-visible .st-body{stroke:var(--coral);stroke-width:3}
+  .st:hover .st-body{fill:#FFFFFF}
+  .mono{font-variant-numeric:tabular-nums}
+  .lcd-flash{animation:lcd .5s ease}
+  @keyframes lcd{0%{opacity:.2}100%{opacity:1}}
+
+  @media (max-width:760px){
+    .cover{grid-template-columns:1fr;height:auto;min-height:0}
+    .copy{padding:20px 20px 28px}
+    .copy-main{padding:36px 0 26px}
+    h1{font-size:clamp(36px,11vw,52px)}
+    .legend{display:none}
+    .btn{height:48px;font-size:14px}
+    .panel-top{padding:16px 16px 0}
+    .hint{font-size:11.5px}
+    .stage{flex:none;height:calc((100vw - 16px) * .75);padding:4px 8px 0}
+    .log{padding:12px 16px 0;font-size:11px}
+    .log li{grid-template-columns:54px 1fr}
+    .log em{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    h1 .ln>span,.fade{animation:none;transform:none;opacity:1}
+    .log li:first-child{animation:none}
+  }
+</style>
+</head>
+<body>
+<main class="cover">
+  <section class="copy">
+    <a class="brand fade" href="../../index.html" aria-label="HYRIX home">
+      <img class="mk" src="../../assets/brand/mark-light.png" alt="">
+      <img class="wm" src="../../assets/brand/wordmark-light.png" alt="HYRIX">
+    </a>
+    <div class="copy-main">
+      <p class="eyebrow fade" style="animation-delay:.05s"><i></i>AI hiring, end to end</p>
+      <h1>
+        <span class="ln"><span>Hire the right</span></span>
+        <span class="ln"><span>people,</span></span>
+        <span class="ln"><span>with one <em>AI.</em></span></span>
+      </h1>
+      <p class="sub fade" style="animation-delay:.35s">HYRIXAI reads, calls, tests and interviews every candidate, all the way to a signed offer. Watch the 90-second story.</p>
+      <div class="ctas fade" style="animation-delay:.48s">
+        <a class="btn btn-primary" href="../../index.html"><span class="play"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 1.2v9.6c0 .6.6.9 1.1.6l7.6-4.8c.5-.3.5-.9 0-1.2L2.1.6C1.6.3 1 .6 1 1.2z" fill="#0E0C1A"/></svg></span>Play the film</a>
+        <a class="btn btn-ghost" href="../../index.html?gate=0">Scroll at my own pace</a>
+      </div>
+      <a class="silent fade" style="animation-delay:.6s" href="../../index.html?gate=0">Enter without sound</a>
+    </div>
+    <div class="legend fade" style="animation-delay:.7s" aria-hidden="true">
+      <span><b>01</b>Scan</span><span><b>02</b>Call</span><span><b>03</b>Test</span><span><b>04</b>Interview</span><span><b>05</b>Review</span><span class="end"><b>→</b>Offer</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="The hiring machine: résumés travel through five stations to a signed offer">
+    <div class="panel-top">
+      <p class="hint" id="hint">One AI runs every station. <b>Tap a station</b> to run it.</p>
+      <span class="tag">Sample data</span>
+    </div>
+    <div class="stage">
+      <svg id="machine" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Résumés drop onto a conveyor and pass Scan, Call, Test, Interview and Review stations. Borderline candidates are held for a person; the rest leave as signed offers."></svg>
+    </div>
+    <div class="log" aria-live="off">
+      <div class="log-h"><span>Decision log</span><span>Every step recorded</span></div>
+      <ol id="log"></ol>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const C = { v:'#6E62FF', v2:'#8C7CFF', vd:'#5B4FE6', o:'#B57BD8', c:'#F0875F', ink:'#0E0C1A', ow:'#F7F6F1', scr:'#2A2642', rivet:'#CBC7DC', dim:'#D6D2E6' };
+  const el = (tag, a = {}, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const tx = (s, a, p) => { const e = el('text', Object.assign({ 'font-family':'Montserrat, sans-serif' }, a), p); e.textContent = s; return e; };
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const seg = (w, a, b) => clamp((w - a) / (b - a));
+  const eio = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const ein = t => t * t;
+  const eout = t => 1 - Math.pow(1 - t, 3);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const setT = (e, s) => { if (e.textContent !== s) e.textContent = s; };
+  const setA = (e, k, v) => { v = String(v); if (e.getAttribute(k) !== v) e.setAttribute(k, v); };
+
+  /* ---------------- sample candidates (BRD names) ---------------- */
+  const CODE = {
+    be: ['fn merge(a, b) {', '  if a.end < b.start', '    return [a, b]', '  return [join(a, b)] }'],
+    pd: ['Written · Q3', 'Why did checkout', 'drop-off rise 12%', 'in March? Propose…'],
+    da: ['SELECT team,', '  AVG(days_to_hire)', 'FROM offers', 'GROUP BY team;']
+  };
+  const CANDS = [
+    { name:'Aanya Sharma', role:'Senior Backend Engineer', line:'8 yrs · Go, Postgres', score:91, call:372, test:88, integ:97, code:'be',
+      q:['Hardest migration', 'you have led?'], a:['40M rows moved,', 'zero downtime.'], iv:1660, salary:'₹42,00,000 / year' },
+    { name:'Rahul Mehta', role:'Product Designer', line:'5 yrs · Figma, research', score:74, call:348, test:58, integ:93, code:'pd',
+      hold:'Score 58 · borderline' },
+    { name:'Sara Khan', role:'Product Designer', line:'6 yrs · Systems, motion', score:86, call:425, test:84, integ:98, code:'pd',
+      q:['A design you', 'later killed?'], a:['Our onboarding', 'wizard. Data won.'], iv:1452, salary:'₹28,00,000 / year' },
+    { name:'Vikram Rao', role:'Senior Backend Engineer', line:'9 yrs · Java, Kafka', score:81, call:400, test:79, integ:61, code:'be',
+      hold:'Integrity 61 · review' },
+    { name:'Neha Gupta', role:'Data Analyst', line:'4 yrs · SQL, Python', score:83, call:331, test:90, integ:99, code:'da',
+      q:['A metric you', 'stopped trusting?'], a:['DAU. We moved to', 'weekly retention.'], iv:1375, salary:'₹24,00,000 / year' }
+  ];
+  const cand = k => CANDS[((k % 5) + 5) % 5];
+  const band = s => s >= 80 ? 'STRONG' : s >= 60 ? 'GOOD' : 'BELOW 60';
+  const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+  /* ---------------- geometry ---------------- */
+  const X = [60, 170, 290, 410, 530, 650];      // P0 feed, P1..P5 stations
+  const SY = 292;                                // sheet top on belt
+  const FLAP = 470, HELD_X = 470, OFFER_X = 736, TRAY_Y = 474;
+  const svg = document.getElementById('machine');
+
+  el('rect', { x:-3000, y:572, width:7000, height:3000, fill:C.c }, svg);            // coral floor
+  el('rect', { x:-3000, y:572, width:7000, height:1.5, fill:C.ink, opacity:.18 }, svg);
+
+  const back = el('g', {}, svg), sheetsL = el('g', {}, svg), front = el('g', {}, svg);
+
+  /* manifold: one AI feeding every station */
+  el('rect', { x:118, y:50, width:596, height:22, rx:11, fill:C.vd }, back);
+  el('rect', { x:112, y:44, width:596, height:22, rx:11, fill:C.ink }, back);
+  tx('HYRIXAI', { x:132, y:58.6, 'font-size':8.5, 'font-weight':800, fill:C.ow, 'letter-spacing':1.6 }, back);
+  tx('ONE AI · EVERY STATION', { x:692, y:58.6, 'font-size':7.5, 'font-weight':700, fill:C.ow, opacity:.55, 'letter-spacing':1.4, 'text-anchor':'end' }, back);
+  const pulses = [];
+  X.slice(1).forEach(cx => {
+    el('rect', { x:cx - 4, y:66, width:8, height:32, fill:C.ink }, back);
+    pulses.push(el('circle', { cx, cy:70, r:2.4, fill:C.c, opacity:0 }, back));
+  });
+
+  /* belt, flap, legs, chutes */
+  const legs = [44, 236, 372, 604];
+  legs.forEach(x => { el('rect', { x:x - 4, y:366, width:8, height:206, fill:C.ink }, back); el('rect', { x:x - 11, y:566, width:22, height:6, rx:1, fill:C.ink }, back); });
+  el('rect', { x:44, y:452, width:328, height:5, fill:C.ink }, back);
+  el('rect', { x:604, y:452, width:110, height:5, fill:C.ink }, back);
+  el('rect', { x:710, y:366, width:8, height:206, fill:C.ink }, back);
+  // belt shadows
+  el('rect', { x:26, y:356, width:426, height:18, rx:9, fill:C.vd }, back);
+  el('rect', { x:494, y:356, width:226, height:18, rx:9, fill:C.vd }, back);
+  el('rect', { x:20, y:350, width:426, height:18, rx:9, fill:C.ink }, back);
+  el('rect', { x:494, y:350, width:220, height:18, rx:9, fill:C.ink }, back);
+  const beltA = el('line', { x1:30, y1:352.5, x2:436, y2:352.5, stroke:C.ow, 'stroke-width':1.6, 'stroke-dasharray':'7 9', opacity:.55 }, back);
+  const beltB = el('line', { x1:504, y1:352.5, x2:704, y2:352.5, stroke:C.ow, 'stroke-width':1.6, 'stroke-dasharray':'7 9', opacity:.55 }, back);
+  const rollers = [];
+  [[29, 359], [437, 359], [503, 359], [705, 359]].forEach(([x, y]) => {
+    el('circle', { cx:x, cy:y, r:6, fill:'#2D2944' }, back);
+    rollers.push(el('path', { d:`M${x - 4.5} ${y}h9M${x} ${y - 4.5}v9`, stroke:C.ow, 'stroke-width':1.4, opacity:.6 }, back));
+  });
+  // flap (diverter) between the two belts
+  const flap = el('g', {}, back);
+  el('rect', { x:448, y:350, width:44, height:7, rx:2, fill:C.o }, flap);
+  el('circle', { cx:450, cy:353.5, r:3, fill:C.ink }, back);
+  // chute rails into the held tray
+  el('path', { d:'M446 372 L452 470 M494 372 L488 470', stroke:C.ink, 'stroke-width':2, 'stroke-dasharray':'2 4', opacity:.35, fill:'none' }, back);
+
+  /* tray helper: back plate in back layer, lip in front layer */
+  function tray(cx, label, lcdW) {
+    el('rect', { x:cx - 64, y:494, width:128, height:78, rx:3, fill:C.vd }, back);
+    el('rect', { x:cx - 60, y:500, width:120, height:30, fill:'#4B40D0' }, back);
+    const g = el('g', {}, front);
+    el('path', { d:`M${cx - 68} 522 H${cx + 68} L${cx + 64} 572 H${cx - 64} Z`, fill:C.ow }, g);
+    el('rect', { x:cx - 68, y:522, width:136, height:4, fill:C.dim }, g);
+    tx(label, { x:cx - 58, y:543, 'font-size':7.2, 'font-weight':800, fill:C.ink, 'letter-spacing':1.1 }, g);
+    el('rect', { x:cx + 58 - lcdW, y:534, width:lcdW, height:22, rx:3, fill:C.ink }, g);
+    const lcd = tx('00', { x:cx + 53, y:550, 'font-size':13, 'font-weight':700, fill:C.c, 'text-anchor':'end', class:'mono' }, g);
+    return { g, lcd };
+  }
+  const held = tray(HELD_X, 'HELD FOR', 30);
+  tx('A PERSON', { x:HELD_X - 58, y:553, 'font-size':7.2, 'font-weight':800, fill:C.ink, 'letter-spacing':1.1 }, held.g);
+  const offers = tray(OFFER_X, 'OFFERS', 40);
+  tx('SIGNED', { x:OFFER_X - 58, y:553, 'font-size':7.2, 'font-weight':800, fill:C.ink, 'letter-spacing':1.1 }, offers.g);
+
+  /* hopper (inbox) */
+  const hop = el('g', {}, front);
+  [0, 1, 2].forEach(i => el('rect', { x:30 + i * 4, y:86 - i * 5, width:56, height:16, rx:1, fill:'#FFFFFF', stroke:C.dim, 'stroke-width':.8, transform:`rotate(${-3 + i * 3} 58 90)` }, hop));
+  el('path', { d:'M28 102 H106 V240 L90 268 V292 H44 V268 L28 240 Z', fill:C.vd, transform:'translate(6 6)' }, hop);
+  el('path', { d:'M22 96 H100 V234 L84 262 V286 H38 V262 L22 234 Z', fill:C.ow }, hop);
+  el('rect', { x:22, y:96, width:78, height:6, fill:C.dim }, hop);
+  tx('IN', { x:32, y:120, 'font-size':9, 'font-weight':800, fill:C.ink, 'letter-spacing':1.4 }, hop);
+  el('rect', { x:30, y:128, width:62, height:24, rx:3, fill:C.ink }, hop);
+  const inLcd = tx('1,240', { x:86, y:145, 'font-size':12.5, 'font-weight':700, fill:C.ow, 'text-anchor':'end', class:'mono' }, hop);
+  tx('résumés', { x:32, y:166, 'font-size':7, 'font-weight':600, fill:C.ink, opacity:.6 }, hop);
+  for (let i = 0; i < 4; i++) el('rect', { x:34, y:184 + i * 9, width:54, height:3, rx:1.5, fill:C.dim }, hop);
+  el('rect', { x:38, y:282, width:46, height:4, fill:C.ink }, hop);
+
+  /* ---------------- stations ---------------- */
+  const NAMES = ['SCAN', 'CALL', 'TEST', 'INTERVIEW', 'REVIEW'];
+  const HINTS = [
+    '<b>01 SCAN</b> reads every résumé and scores it 0–100. Strong ≥ 80, Good ≥ 60.',
+    '<b>02 CALL</b> is an AI voice pre-screen, up to 8 minutes, with knock-out checks.',
+    '<b>03 TEST</b> runs MCQ, coding, written and spoken tasks with integrity monitoring. Borderline goes to a person.',
+    '<b>04 INTERVIEW</b> is an AI voice interview, up to 30 minutes.',
+    '<b>05 REVIEW</b> is an expert’s verdict, Suitable or Not suitable. Then the offer, signed by typed name.'
+  ];
+  const ST = [];
+  NAMES.forEach((name, i) => {
+    const cx = X[i + 1];
+    const g = el('g', { class:'st', tabindex:0, role:'button', 'aria-label':`Run ${name.toLowerCase()} station` }, front);
+    el('rect', { x:cx - 48, y:102, width:108, height:150, rx:6, fill:C.vd }, g);
+    el('rect', { x:cx - 54, y:96, width:108, height:150, rx:6, fill:C.ow, class:'st-body' }, g);
+    [[cx - 49, 101], [cx + 49, 101], [cx - 49, 241], [cx + 49, 241]].forEach(([x, y]) => el('circle', { cx:x, cy:y, r:1.5, fill:C.rivet }, g));
+    tx('0' + (i + 1), { x:cx - 45, y:115, 'font-size':7.5, 'font-weight':700, fill:C.v, class:'mono' }, g);
+    tx(name, { x:cx - 33, y:115, 'font-size':name.length > 6 ? 8 : 9, 'font-weight':800, fill:C.ink, 'letter-spacing':name.length > 6 ? .6 : 1.3 }, g);
+    const led = el('circle', { cx:cx + 44, cy:112, r:3, fill:C.dim }, g);
+    el('rect', { x:cx - 46, y:122, width:92, height:82, rx:3, fill:C.ink }, g);
+    const scr = el('g', { transform:`translate(${cx - 46} 122)` }, g);
+    // knob + grille
+    el('circle', { cx:cx - 34, cy:226, r:9, fill:C.ink }, g);
+    const knob = el('line', { x1:cx - 34, y1:226, x2:cx - 34, y2:219, stroke:C.c, 'stroke-width':2, 'stroke-linecap':'round' }, g);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) el('circle', { cx:cx + 8 + c * 7, cy:218 + r * 7, r:1.4, fill:C.rivet }, g);
+    // neck
+    el('rect', { x:cx - 4, y:246, width:8, height:12, fill:C.ink }, g);
+    // label + name on screen
+    tx(['MATCH', 'VOICE CALL', 'ASSESSMENT', 'INTERVIEW', 'EXPERT'][i], { x:6, y:11, 'font-size':5.6, 'font-weight':800, fill:C.ow, opacity:.5, 'letter-spacing':.8 }, scr);
+    const who = tx('', { x:86, y:11, 'font-size':5.8, 'font-weight':600, fill:C.ow, opacity:.85, 'text-anchor':'end' }, scr);
+    const head = el('g', {}, g);
+    const s = { i, cx, g, led, knob, scr, who, head, manual:-1e9 };
+    ST.push(s);
+    g.addEventListener('click', () => run(s));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(s); } });
+    g.addEventListener('mouseenter', () => hint(i));
+    g.addEventListener('focus', () => hint(i));
+  });
+
+  /* 01 SCAN: light bar + score dial */
+  (() => {
+    const s = ST[0], cx = s.cx, h = s.head, sc = s.scr;
+    el('rect', { x:cx - 30, y:258, width:60, height:16, rx:3, fill:C.ink }, h);
+    el('rect', { x:cx - 26, y:271, width:52, height:3, fill:C.c }, h);
+    s.cone = el('rect', { x:cx - 26, y:274, width:52, height:0, fill:C.c, opacity:.2 }, h);
+    s.bar = el('rect', { x:cx - 28, y:274, width:56, height:2, fill:C.c, opacity:0 }, h);
+    el('path', { d:'M8 64 A22 22 0 0 1 52 64', stroke:C.scr, 'stroke-width':5, fill:'none' }, sc);
+    s.arc = el('path', { d:'M8 64 A22 22 0 0 1 52 64', stroke:C.v2, 'stroke-width':5, fill:'none', 'stroke-dasharray':69.12, 'stroke-dashoffset':69.12 }, sc);
+    [60, 80].forEach(v => { const a = Math.PI * (1 - v / 100); el('line', { x1:30 + Math.cos(a) * 25, y1:64 - Math.sin(a) * 25, x2:30 + Math.cos(a) * 29, y2:64 - Math.sin(a) * 29, stroke:C.c, 'stroke-width':1.2 }, sc); });
+    s.needle = el('line', { x1:30, y1:64, x2:30, y2:46, stroke:C.ow, 'stroke-width':1.8, 'stroke-linecap':'round' }, sc);
+    el('circle', { cx:30, cy:64, r:2.6, fill:C.c }, sc);
+    tx('0', { x:7, y:74, 'font-size':5, fill:C.ow, opacity:.4 }, sc);
+    tx('100', { x:53, y:74, 'font-size':5, fill:C.ow, opacity:.4, 'text-anchor':'end' }, sc);
+    s.num = tx('--', { x:86, y:56, 'font-size':19, 'font-weight':700, fill:C.ow, 'text-anchor':'end', class:'mono' }, sc);
+    s.band = tx('', { x:86, y:68, 'font-size':5.6, 'font-weight':800, fill:C.c, 'text-anchor':'end', 'letter-spacing':.6 }, sc);
+    s.role = tx('', { x:6, y:21, 'font-size':5, fill:C.ow, opacity:.55 }, sc);
+  })();
+
+  /* 02 CALL: handset + sound waves + knock-out checks */
+  (() => {
+    const s = ST[1], cx = s.cx, h = s.head, sc = s.scr;
+    el('path', { d:`M${cx - 24} 280 v-8 a8 8 0 0 1 8 -8 h32 a8 8 0 0 1 8 8 v8 h-12 v-5 h-24 v5 z`, fill:C.ink }, h);
+    s.waves = [];
+    [10, 16, 22].forEach(r => {
+      s.waves.push(el('path', { d:`M${cx - 26} ${272 - r * .6} a${r} ${r} 0 0 0 0 ${r * 1.2}`, transform:`translate(${-r * .55} 0)`, stroke:C.c, 'stroke-width':2, fill:'none', 'stroke-linecap':'round', opacity:0 }, h));
+      s.waves.push(el('path', { d:`M${cx + 26} ${272 - r * .6} a${r} ${r} 0 0 1 0 ${r * 1.2}`, transform:`translate(${r * .55} 0)`, stroke:C.c, 'stroke-width':2, fill:'none', 'stroke-linecap':'round', opacity:0 }, h));
+    });
+    s.timer = tx('00:00', { x:6, y:35, 'font-size':16, 'font-weight':700, fill:C.ow, class:'mono' }, sc);
+    tx('/ 08:00', { x:86, y:35, 'font-size':5.6, fill:C.ow, opacity:.45, 'text-anchor':'end', class:'mono' }, sc);
+    s.rows = ['Right to work', 'Min. experience', 'Office 3 days/wk'].map((t, j) => {
+      const r = el('g', { opacity:.25 }, sc);
+      el('rect', { x:6, y:44 + j * 12, width:7, height:7, rx:1.5, fill:'none', stroke:C.ow, 'stroke-opacity':.4 }, r);
+      const ck = el('path', { d:`M7.6 ${47.6 + j * 12} l1.8 1.8 l3.2 -3.6`, stroke:C.v2, 'stroke-width':1.5, fill:'none', 'stroke-linecap':'round', opacity:0 }, r);
+      tx(t, { x:17, y:49.6 + j * 12, 'font-size':5.8, 'font-weight':600, fill:C.ow }, r);
+      return { r, ck };
+    });
+  })();
+
+  /* 03 TEST: code screen + shield */
+  (() => {
+    const s = ST[2], cx = s.cx, h = s.head, sc = s.scr;
+    s.shield = el('g', { transform:`translate(${cx} 272)` }, h);
+    s.shBody = el('path', { d:'M0 -14 L12 -9.5 V-1 C12 6.5 6.5 11 0 14 C-6.5 11 -12 6.5 -12 -1 V-9.5 Z', fill:C.ink }, s.shield);
+    s.shCk = el('path', { d:'M-5 0 L-1.5 3.6 L5.5 -4', stroke:C.ow, 'stroke-width':2.2, fill:'none', 'stroke-linecap':'round', 'stroke-linejoin':'round', 'stroke-dasharray':18, 'stroke-dashoffset':18 }, s.shield);
+    s.shBang = tx('!', { x:0, y:4.5, 'font-size':13, 'font-weight':800, fill:C.ow, 'text-anchor':'middle', opacity:0 }, s.shield);
+    s.lines = [0, 1, 2, 3].map(j => tx('', { x:6, y:23 + j * 9, 'font-size':5.6, 'font-weight':500, fill:C.ow, opacity:.85, 'xml:space':'preserve' }, sc));
+    s.caret = el('rect', { x:6, y:18, width:3, height:6, fill:C.c }, sc);
+    el('line', { x1:6, y1:59, x2:86, y2:59, stroke:C.ow, 'stroke-opacity':.15 }, sc);
+    s.res = tx('', { x:6, y:69, 'font-size':5.8, 'font-weight':600, fill:C.ow, class:'mono' }, sc);
+    s.status = tx('', { x:6, y:78, 'font-size':5.6, 'font-weight':800, fill:C.v2, 'letter-spacing':.6 }, sc);
+  })();
+
+  /* 04 INTERVIEW: mic + two speech bubbles */
+  (() => {
+    const s = ST[3], cx = s.cx, h = s.head, sc = s.scr;
+    s.mic = el('g', { transform:`translate(${cx} 270)` }, h);
+    el('rect', { x:-12, y:-12, width:24, height:24, rx:12, fill:C.ink }, s.mic);
+    [-6, -2, 2, 6].forEach(y => el('line', { x1:-6, y1:y, x2:6, y2:y, stroke:C.ow, 'stroke-opacity':.5, 'stroke-width':1.2 }, s.mic));
+    s.ivt = tx('00:00', { x:52, y:11, 'font-size':5.8, 'font-weight':700, fill:C.c, 'text-anchor':'end', class:'mono' }, sc);
+    setA(s.who, 'x', 86);
+    s.b1 = el('g', { opacity:0 }, sc);
+    el('path', { d:'M5 18 h62 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 h-54 l-6 5 v-5 a4 4 0 0 1 -2 -4 v-14 a4 4 0 0 1 0 0 z', fill:C.scr }, s.b1);
+    s.q1 = tx('', { x:9, y:27, 'font-size':5.6, 'font-weight':600, fill:C.ow }, s.b1);
+    s.q2 = tx('', { x:9, y:35, 'font-size':5.6, 'font-weight':600, fill:C.ow }, s.b1);
+    s.b2 = el('g', { opacity:0 }, sc);
+    el('path', { d:'M21 47 h62 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 v5 l-6 -5 h-56 a4 4 0 0 1 -4 -4 v-14 a4 4 0 0 1 4 -4 z', fill:C.v }, s.b2);
+    s.a1 = tx('', { x:25, y:56, 'font-size':5.6, 'font-weight':600, fill:C.ow }, s.b2);
+    s.a2 = tx('', { x:25, y:64, 'font-size':5.6, 'font-weight':600, fill:C.ow }, s.b2);
+  })();
+
+  /* 05 REVIEW: expert stamp */
+  (() => {
+    const s = ST[4], cx = s.cx, h = s.head, sc = s.scr;
+    s.stamp = el('g', {}, h);
+    el('rect', { x:cx - 2.5, y:240, width:5, height:24, fill:'#3A3552' }, s.stamp);
+    el('circle', { cx:cx, cy:262, r:5, fill:C.c }, s.stamp);
+    el('rect', { x:cx - 20, y:266, width:40, height:13, rx:2, fill:C.ink }, s.stamp);
+    el('rect', { x:cx - 18, y:279, width:36, height:4, rx:1, fill:C.v }, s.stamp);
+    tx('Verdict', { x:6, y:28, 'font-size':5.8, 'font-weight':600, fill:C.ow, opacity:.5 }, sc);
+    s.verdict = tx('Suitable', { x:6, y:52, 'font-size':21, fill:C.ow, 'font-family':"'Instrument Serif', Georgia, serif", 'font-style':'italic', opacity:0 }, sc);
+    el('line', { x1:6, y1:62, x2:86, y2:62, stroke:C.ow, 'stroke-opacity':.15 }, sc);
+    s.logd = tx('', { x:6, y:73, 'font-size':5.4, 'font-weight':600, fill:C.ow, opacity:.55 }, sc);
+  })();
+
+  /* ---------------- sheets (pool) ---------------- */
+  const POOL = 10, sheets = [];
+  for (let j = 0; j < POOL; j++) {
+    const g = el('g', { opacity:0 }, sheetsL);
+    const inner = el('g', {}, g);
+    const face = el('g', {}, inner), offer = el('g', { opacity:0 }, inner);
+    el('path', { d:'M0 0 H38 L46 8 V58 H0 Z', fill:'#FFFFFF' }, face);
+    el('path', { d:'M38 0 V8 H46 Z', fill:C.dim }, face);
+    const nm = tx('', { x:4, y:10, 'font-size':5.6, 'font-weight':800, fill:C.ink }, face);
+    const rl = tx('', { x:4, y:16, 'font-size':3.6, 'font-weight':600, fill:C.v }, face);
+    const ln = tx('', { x:4, y:22, 'font-size':3.4, fill:C.ink, opacity:.7 }, face);
+    tx('EXPERIENCE', { x:4, y:30, 'font-size':3, 'font-weight':800, fill:C.ink, opacity:.45, 'letter-spacing':.3 }, face);
+    ['Led platform team', 'Shipped v2 billing', 'Mentored 4 engineers'].forEach((t, i) => tx(t, { x:4, y:35 + i * 4.6, 'font-size':3.1, fill:C.ink, opacity:.55 }, face));
+    const chip = el('g', { opacity:0 }, face);
+    el('rect', { x:27, y:46, width:16, height:9, rx:2, fill:C.v }, chip);
+    const chipT = tx('', { x:35, y:52.6, 'font-size':6, 'font-weight':800, fill:'#fff', 'text-anchor':'middle', class:'mono' }, chip);
+    const stampM = el('g', { opacity:0, transform:'rotate(-9 23 44)' }, face);
+    el('rect', { x:5, y:39, width:36, height:10, rx:1.5, fill:'none', stroke:C.v, 'stroke-width':.9 }, stampM);
+    tx('SUITABLE', { x:23, y:46.2, 'font-size':5, 'font-weight':800, fill:C.v, 'text-anchor':'middle', 'letter-spacing':.6 }, stampM);
+    const tag = el('g', { opacity:0, transform:'rotate(7 38 0)' }, face);
+    el('rect', { x:26, y:-5, width:24, height:10, rx:1, fill:C.o }, tag);
+    tx('HOLD', { x:38, y:2.2, 'font-size':5, 'font-weight':800, fill:'#fff', 'text-anchor':'middle', 'letter-spacing':.6 }, tag);
+    // offer letter face
+    el('rect', { x:0, y:0, width:46, height:58, fill:'#FFFFFF' }, offer);
+    el('rect', { x:0, y:0, width:46, height:3, fill:C.v }, offer);
+    tx('OFFER LETTER', { x:4, y:11, 'font-size':3.6, 'font-weight':800, fill:C.v, 'letter-spacing':.4 }, offer);
+    const onm = tx('', { x:4, y:19, 'font-size':5.4, 'font-weight':800, fill:C.ink }, offer);
+    const orl = tx('', { x:4, y:24.5, 'font-size':3.2, fill:C.ink, opacity:.6 }, offer);
+    const osal = tx('', { x:4, y:32, 'font-size':4, 'font-weight':700, fill:C.ink, class:'mono' }, offer);
+    const osig = tx('', { x:4, y:46, 'font-size':7.5, fill:C.ink, 'font-family':"'Instrument Serif', Georgia, serif", 'font-style':'italic' }, offer);
+    el('line', { x1:4, y1:48, x2:28, y2:48, stroke:C.ink, 'stroke-width':.4 }, offer);
+    tx('Signed by typed name', { x:4, y:52.5, 'font-size':2.6, fill:C.ink, opacity:.55 }, offer);
+    const seal = el('g', { transform:'translate(37 47)' }, offer);
+    let sp = ''; for (let a = 0; a < 24; a++) { const r = a % 2 ? 6.2 : 7.4, t = a / 24 * Math.PI * 2; sp += (a ? 'L' : 'M') + (Math.cos(t) * r).toFixed(2) + ' ' + (Math.sin(t) * r).toFixed(2); }
+    el('path', { d:sp + 'Z', fill:C.c }, seal);
+    el('circle', { r:4.2, fill:'none', stroke:'#fff', 'stroke-width':.6 }, seal);
+    el('path', { d:'M-2 0 L-.5 1.6 L2.3 -1.6', stroke:'#fff', 'stroke-width':.9, fill:'none', 'stroke-linecap':'round' }, seal);
+    sheets.push({ g, inner, face, offer, nm, rl, ln, chip, chipT, stampM, tag, onm, orl, osal, osig, k:-1 });
+  }
+  function bindSheet(sh, k) {
+    const c = cand(k); sh.k = k;
+    setT(sh.nm, c.name); setT(sh.rl, c.role); setT(sh.ln, c.line); setT(sh.chipT, String(c.score));
+    setT(sh.onm, c.name); setT(sh.orl, c.role); setT(sh.osal, c.salary || ''); setT(sh.osig, c.name);
+    sheetsL.appendChild(sh.g);   // newest on top
+  }
+
+  /* ---------------- timeline ---------------- */
+  const CYC = 2200, MOVE = 560, N0 = 9;
+  const jit = k => ((k * 37) % 11 - 5);           // stable per-sheet jitter in trays
+
+  function sheetPose(k, n, r, w) {
+    const p = n - k, c = cand(k), m = eio(r);
+    let x, y = SY, rot = 0, sx = 1, face = 0, show = true;
+    if (p === 0) { x = X[0]; y = lerp(186, SY, ein(r)); }
+    else if (p <= 3) { x = lerp(X[p - 1], X[p], m); }
+    else if (c.hold) {
+      if (p === 4) {
+        const a = eio(seg(r, 0, .4)), f = ein(seg(r, .42, 1));
+        x = lerp(X[3], FLAP, a) + f * jit(k) * .6; y = lerp(SY, TRAY_Y, f); rot = f * jit(k) * .9;
+      } else if (p <= 9) { x = FLAP + jit(k) * .6; y = TRAY_Y; rot = jit(k) * .9; }
+      else show = false;
+    }
+    else if (p <= 5) { x = lerp(X[p - 1], X[p], m); }
+    else if (p === 6) {
+      const a = eio(seg(r, 0, .45)), f = ein(seg(r, .45, 1)), fl = seg(r, .12, .62);
+      x = lerp(X[5], OFFER_X, a) + f * jit(k) * .5; y = lerp(SY, TRAY_Y, f); rot = f * jit(k) * .7;
+      sx = Math.abs(Math.cos(fl * Math.PI)); face = fl > .5 ? 1 : 0;
+    } else if (p <= 9) { x = OFFER_X + jit(k) * .5; y = TRAY_Y; rot = jit(k) * .7; face = 1; }
+    else show = false;
+    return { x, y, rot, sx, face, show, p };
+  }
+
+  function stationView(s, n, tc, now) {
+    // which sheet and how far along this station's work is
+    const st = s.i + 1;
+    let k, ws;
+    if (tc < MOVE) { k = n - 1 - st; ws = 1; } else { k = n - st; ws = (tc - MOVE) / (CYC - MOVE); }
+    let valid = k >= 0 && !(st >= 4 && cand(k).hold);
+    if (!valid && tc < MOVE) valid = false;
+    const man = (now - s.manual) / 1700;
+    if (man >= 0 && man < 1) { ws = man; if (!valid) { k = 0; valid = true; } }
+    return { c: valid ? cand(k) : null, ws, k };
+  }
+
+  function drawStation(s, v, now) {
+    const { c, ws } = v, busy = c && ws > 0 && ws < 1;
+    setA(s.led, 'fill', busy ? C.c : C.dim);
+    setA(s.knob, 'transform', `rotate(${(c ? eio(ws) : 0) * 270 - 135} ${s.cx - 34} 226)`);
+    setT(s.who, c ? c.name : 'Waiting');
+    const sx = X[s.i + 1];
+    if (s.i === 0) {
+      const sw = c ? seg(ws, .02, .55) : 0, ly = 274 + (SY + 58 - 274) * eio(sw);
+      const on = c && ws > .01 && ws < .6;
+      setA(s.cone, 'height', on ? (ly - 274).toFixed(1) : 0); setA(s.bar, 'y', ly.toFixed(1)); setA(s.bar, 'opacity', on ? 1 : 0);
+      const sv = c ? c.score * eout(seg(ws, .3, .85)) : 0;
+      setA(s.arc, 'stroke-dashoffset', (69.12 * (1 - sv / 100)).toFixed(2));
+      setA(s.needle, 'transform', `rotate(${(-90 + 180 * sv / 100).toFixed(1)} 30 64)`);
+      setT(s.num, c ? String(Math.round(sv)) : '--');
+      setT(s.band, c && ws > .85 ? band(c.score) : '');
+      setT(s.role, c ? c.role : '');
+    } else if (s.i === 1) {
+      const talk = c && ws > .05 && ws < .88;
+      s.waves.forEach((wv, j) => { const ph = (now / 700 - Math.floor(j / 2) * .28) % 1; setA(wv, 'opacity', talk ? (Math.sin(ph * Math.PI)).toFixed(2) : 0); });
+      setT(s.timer, c ? mmss(c.call * eio(seg(ws, .05, .88))) : '00:00');
+      s.rows.forEach((row, j) => { const on = c && ws > .3 + j * .18; setA(row.r, 'opacity', on ? 1 : .25); setA(row.ck, 'opacity', on ? 1 : 0); });
+    } else if (s.i === 2) {
+      const lines = c ? CODE[c.code] : ['', '', '', ''];
+      const total = lines.join('').length, typed = c ? Math.floor(total * seg(ws, .02, .6)) : 0;
+      let left = typed, caretLine = 0, caretX = 6;
+      lines.forEach((L, j) => { const n2 = clamp(left, 0, L.length); setT(s.lines[j], L.slice(0, n2)); if (left > 0) { caretLine = j; caretX = 6 + n2 * 3.05; } left -= L.length; });
+      setA(s.caret, 'x', caretX.toFixed(1)); setA(s.caret, 'y', 18 + caretLine * 9);
+      setA(s.caret, 'opacity', c && ws < .62 && (Math.floor(now / 260) % 2) ? 1 : 0);
+      const done = c && ws > .66;
+      setT(s.res, done ? `Score ${c.test}   Integrity ${c.integ}` : '');
+      setT(s.status, done ? (c.hold ? 'BORDERLINE · TO A PERSON' : 'PASSED') : '');
+      setA(s.status, 'fill', c && c.hold ? C.o : C.v2);
+      const pop = c ? eout(seg(ws, .66, .8)) : 0, sc = 1 + .25 * Math.sin(pop * Math.PI);
+      setA(s.shield, 'transform', `translate(${sx} 272) scale(${sc.toFixed(3)})`);
+      setA(s.shBody, 'fill', done ? (c.hold ? C.o : C.v) : C.ink);
+      setA(s.shCk, 'stroke-dashoffset', done && !c.hold ? (18 * (1 - pop)).toFixed(1) : 18);
+      setA(s.shBang, 'opacity', done && c.hold ? 1 : 0);
+    } else if (s.i === 3) {
+      setT(s.ivt, c ? mmss(c.iv * eio(seg(ws, .05, .9))) : '00:00');
+      const b1 = c ? eout(seg(ws, .06, .18)) : 0, b2 = c ? eout(seg(ws, .45, .57)) : 0;
+      setA(s.b1, 'opacity', b1.toFixed(2)); setA(s.b1, 'transform', `translate(0 ${(1 - b1) * 4})`);
+      setA(s.b2, 'opacity', b2.toFixed(2)); setA(s.b2, 'transform', `translate(0 ${(1 - b2) * 4})`);
+      if (c) { setT(s.q1, c.q[0]); setT(s.q2, c.q[1]); setT(s.a1, c.a[0]); setT(s.a2, c.a[1]); }
+      const talking = c && ws > .06 && ws < .9 ? 1 + .06 * Math.sin(now / 90) : 1;
+      setA(s.mic, 'transform', `translate(${sx} 270) scale(${talking.toFixed(3)})`);
+    } else {
+      const d = c ? (ws < .44 ? ein(seg(ws, .3, .44)) : 1 - eout(seg(ws, .54, .78))) : 0;
+      setA(s.stamp, 'transform', `translate(0 ${(d * 48).toFixed(1)})`);
+      const vv = c ? eout(seg(ws, .5, .66)) : 0;
+      setA(s.verdict, 'opacity', vv.toFixed(2)); setA(s.verdict, 'transform', `translate(0 ${((1 - vv) * 5).toFixed(1)})`);
+      setT(s.logd, c && ws > .7 ? 'Logged · offer drafted' : c ? 'Panel reviewing…' : '');
+    }
+  }
+
+  const pulseOf = (tc) => tc >= MOVE ? seg(tc - MOVE, 0, 260) : -1;
+  let lastN = -1, lastOff = -1, lastHeld = -1;
+  const logEl = document.getElementById('log');
+  const clock = n => { const t = 9 * 3600 + 41 * 60 + n * 14; return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(v => String(v).padStart(2, '0')).join(':'); };
+  function pushLog(n, text, kind) {
+    const li = document.createElement('li');
+    li.innerHTML = `<time>${clock(n)}</time><span>${text}</span><em>${kind}</em>`;
+    logEl.prepend(li);
+    while (logEl.children.length > 3) logEl.lastChild.remove();
+  }
+  function logCycle(n) {
+    const s = n - 2; if (s >= 0) { const c = cand(s); pushLog(n, `${c.name} · résumé scored ${c.score}, ${band(c.score).toLowerCase()}`, 'Scan'); }
+    const h = n - 4; if (h >= 0 && cand(h).hold) pushLog(n, `${cand(h).name} · ${cand(h).hold}, held for a person`, 'Test');
+    const o = n - 6; if (o >= 0 && !cand(o).hold) pushLog(n, `${cand(o).name} · offer signed, ${cand(o).salary}`, 'Offer');
+  }
+  function count(n, tc, at, wantHold) { let c = 0; for (let k = 0; k <= n - at; k++) { if (!!cand(k).hold === wantHold && (k < n - at || tc >= MOVE)) c++; } return c; }
+
+  function render(t, now) {
+    const n = Math.floor(t / CYC) + N0, tc = t % CYC, r = clamp(tc / MOVE);
+    if (n !== lastN) {
+      if (lastN === -1) { for (let q = n - 2; q < n; q++) logCycle(q); }
+      logCycle(n); lastN = n;
+    }
+    // belt + rollers
+    const travel = (n + eio(r)) * 120;
+    setA(beltA, 'stroke-dashoffset', (-travel % 16).toFixed(2)); setA(beltB, 'stroke-dashoffset', (-travel % 16).toFixed(2));
+    rollers.forEach(ro => { const b = ro.getAttribute('d').match(/M([\d.]+) ([\d.]+)/); ro.setAttribute('transform', `rotate(${(travel * 4) % 360} ${+b[1] + 4.5} ${b[2]})`); });
+    // flap opens for a held sheet travelling 3 -> 4
+    const hk = n - 4, fo = hk >= 0 && cand(hk).hold && tc < MOVE + 300 ? Math.sin(Math.PI * seg(tc, MOVE * .36, MOVE + 300)) : 0;
+    setA(flap, 'transform', `rotate(${(fo * 62).toFixed(1)} 450 353.5)`);
+    // sheets
+    for (let k = n - 9; k <= n; k++) {
+      if (k < 0) continue;
+      const sh = sheets[k % POOL];
+      if (sh.k !== k) bindSheet(sh, k);
+      const ps = sheetPose(k, n, r);
+      if (!ps.show) { setA(sh.g, 'opacity', 0); continue; }
+      setA(sh.g, 'opacity', 1);
+      setA(sh.g, 'transform', `translate(${(ps.x - 23).toFixed(2)} ${ps.y.toFixed(2)}) rotate(${ps.rot.toFixed(2)} 23 29)`);
+      setA(sh.inner, 'transform', `translate(23 0) scale(${Math.max(.02, ps.sx).toFixed(3)} 1) translate(-23 0)`);
+      const p = ps.p, wk = tc >= MOVE ? (tc - MOVE) / (CYC - MOVE) : -1, c = cand(k);
+      setA(sh.chip, 'opacity', p > 1 || (p === 1 && wk > .85) ? 1 : 0);
+      setA(sh.tag, 'opacity', c.hold && (p > 3 || (p === 3 && wk > .7)) ? 1 : 0);
+      setA(sh.stampM, 'opacity', p > 5 || (p === 5 && wk > .44) ? 1 : 0);
+      setA(sh.face, 'opacity', ps.face ? 0 : 1); setA(sh.offer, 'opacity', ps.face ? 1 : 0);
+    }
+    for (let j = 0; j < POOL; j++) { const sh = sheets[j]; if (sh.k < n - 9) setA(sh.g, 'opacity', 0); }
+    // stations
+    const pu = pulseOf(tc);
+    ST.forEach((s, i) => {
+      const v = stationView(s, n, tc, now);
+      drawStation(s, v, now);
+      const on = v.c && pu >= 0 && pu < 1;
+      setA(pulses[i], 'cy', (70 + 26 * (pu < 0 ? 0 : pu)).toFixed(1)); setA(pulses[i], 'opacity', on ? (1 - pu * .6).toFixed(2) : 0);
+    });
+    // counters
+    const off = 12 + count(n, tc, 6, false), hd = 3 + count(n, tc, 4, true);
+    if (off !== lastOff) { setT(offers.lcd, String(off).padStart(2, '0')); if (lastOff !== -1) flash(offers.lcd); lastOff = off; }
+    if (hd !== lastHeld) { setT(held.lcd, String(hd).padStart(2, '0')); if (lastHeld !== -1) flash(held.lcd); lastHeld = hd; }
+    setT(inLcd, (1249 - n).toLocaleString('en-IN'));
+  }
+  function flash(e) { e.classList.remove('lcd-flash'); void e.getBBox(); e.classList.add('lcd-flash'); }
+
+  const hintEl = document.getElementById('hint');
+  const HINT0 = hintEl.innerHTML;
+  let hintTimer;
+  function hint(i) { hintEl.innerHTML = HINTS[i]; clearTimeout(hintTimer); hintTimer = setTimeout(() => hintEl.innerHTML = HINT0, 5200); }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const start = performance.now();
+  // start a little into the cycle so the first frame already shows work in progress
+  const OFFSET = MOVE + 200;
+  function run(s) { s.manual = performance.now(); hint(s.i); if (reduce.matches) staticFrame(); }
+  function staticFrame() { render(CYC * 1 - 1, performance.now()); }
+  if (reduce.matches) { staticFrame(); }
+  else {
+    const loop = now => { render(now - start + OFFSET, now); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  // in reduced-motion, let a click step through the station once (short, user-initiated)
+  if (reduce.matches) ST.forEach(s => s.g.addEventListener('click', () => {
+    const t0 = performance.now();
+    const step = now => { render(CYC - 1, now); if (now - t0 < 1750) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }));
+})();
+</script>
+</body>
+</html>

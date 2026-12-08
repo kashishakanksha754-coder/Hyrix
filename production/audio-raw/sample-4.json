@@ -1,0 +1,22 @@
+{
+  "audio_id": 437397378760565,
+  "trace_id": "64ac36dd-0406-480f-823d-a575e0781d55",
+  "status": "finish",
+  "audio_url": "https://media.pixverse.ai/pixverse/audio/tts/437397378760565.mp3",
+  "duration": 3,
+  "file_size": 37083,
+  "format": "mp3",
+  "sample_rate": 44100,
+  "bitrate": 128000,
+  "channel": 1,
+  "voice": {
+    "voice_id": "minimax_english_upbeat_woman",
+    "provider_voice_id": "English_Upbeat_Woman",
+    "name": "Upbeat Woman",
+    "provider": "minimax"
+  },
+  "model": "speech-2.8-hd",
+  "language_code": "en",
+  "credits": 1,
+  "local_path": "/private/tmp/claude-501/-Users-kashish-hyrix-new-website--ak/accdf231-dc03-4e6f-9098-82e92f9621f5/scratchpad/raw/sample-4.mp3"
+}

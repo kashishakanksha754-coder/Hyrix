@@ -1,0 +1,23 @@
+{
+  "audio_id": 437397400536444,
+  "asset_id": 437397400536444,
+  "trace_id": "be35687a-057e-4562-9e80-ed611074256f",
+  "asset_type": 2,
+  "asset_source": 1,
+  "create_mode": "music",
+  "status": "finish",
+  "audio_status": 1,
+  "audio_url": "https://media.pixverse.ai/pixverse/audio/music/437397400536444.mp3",
+  "audio_path": "pixverse/audio/music/437397400536444.mp3",
+  "duration": 163,
+  "file_size": 3897872,
+  "format": "mp3",
+  "provider": "google",
+  "model": "lyria-3-pro-preview",
+  "prompt": "slow cinematic ambient score, warm analog synth pads, soft felt piano motif, gentle low pulse, hopeful and premium, around 70 bpm, no vocals, no drums, seamless loop",
+  "lyrics": null,
+  "instrumental": true,
+  "auto_lyrics": false,
+  "credits": 20,
+  "local_path": "/private/tmp/claude-501/-Users-kashish-hyrix-new-website--ak/accdf231-dc03-4e6f-9098-82e92f9621f5/scratchpad/raw/music-src.mp3"
+}

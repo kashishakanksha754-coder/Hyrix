@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYRIX · Cover v2 · Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{
+  --bg:#08070D; --ink:#0E0C1A;
+  --violet:#6E62FF; --violet2:#8C7CFF; --orchid:#B57BD8; --coral:#F0875F; --paper:#F7F6F1;
+  --ok:#5BC08F;
+  --t1:#F7F6F1; --t2:rgba(247,246,241,.64); --t3:rgba(247,246,241,.42); --t4:rgba(247,246,241,.26);
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.11);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--t1);
+  font-family:Montserrat,system-ui,sans-serif; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* grid backdrop: hairlines, fading out toward the edges */
+.grid{
+  position:fixed; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size:56px 56px; background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(120% 90% at 62% 45%, #000 30%, transparent 85%);
+          mask-image:radial-gradient(120% 90% at 62% 45%, #000 30%, transparent 85%);
+}
+.cover{
+  position:relative; min-height:100vh; min-height:100svh;
+  display:grid; grid-template-rows:auto 1fr auto;
+  padding:0 clamp(20px,3.9vw,56px);
+}
+header.top{display:flex; align-items:center; justify-content:space-between; height:72px}
+.logo{display:flex; align-items:center; gap:10px; text-decoration:none}
+.logo .m{height:22px; width:auto}
+.logo .w{height:14px; width:auto}
+.top-meta{font-size:11px; letter-spacing:.02em; color:var(--t3); display:flex; gap:18px; align-items:center}
+.top-meta a{color:var(--t2); text-decoration:none}
+.top-meta a:hover{color:var(--t1)}
+
+.stage{
+  display:grid; grid-template-columns:minmax(0,0.78fr) minmax(0,1.22fr);
+  gap:clamp(28px,3.6vw,64px); align-items:center; padding:8px 0 20px;
+}
+/* ---------- copy ---------- */
+.copy{max-width:520px}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--t2);
+}
+.eyebrow i{display:block; width:18px; height:1px; background:var(--violet2)}
+h1{
+  margin-top:22px; font-weight:600; letter-spacing:-.035em; line-height:1.02;
+  font-size:clamp(38px,4.45vw,66px);
+}
+h1 .l{display:block}
+h1 em{
+  font-family:"Instrument Serif",serif; font-style:italic; font-weight:400;
+  letter-spacing:-.01em; font-size:1.12em; color:var(--violet2);
+}
+.sub{
+  margin-top:22px; font-size:clamp(14px,1.08vw,16px); line-height:1.6; color:var(--t2); max-width:440px;
+  font-weight:450;
+}
+.sub b{font-weight:600; color:var(--t1)}
+.ctas{margin-top:32px; display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.btn{
+  display:inline-flex; align-items:center; gap:10px; height:44px; padding:0 18px 0 16px;
+  border-radius:9px; font:600 14px/1 Montserrat,sans-serif; text-decoration:none; letter-spacing:-.005em;
+  transition:background .2s, border-color .2s, transform .2s;
+}
+.btn.p{background:var(--paper); color:var(--ink); box-shadow:0 1px 0 rgba(255,255,255,.4) inset, 0 8px 24px -10px rgba(0,0,0,.8)}
+.btn.p:hover{background:#fff}
+.btn.p svg{width:16px; height:16px}
+.btn.p .dur{font-weight:500; color:rgba(14,12,26,.5); font-variant-numeric:tabular-nums; margin-left:2px}
+.btn.s{color:var(--t1); border:1px solid var(--line2); background:rgba(255,255,255,.02)}
+.btn.s:hover{border-color:rgba(255,255,255,.24); background:rgba(255,255,255,.05)}
+.quiet{display:inline-block; margin-top:18px; font-size:12.5px; color:var(--t3); text-decoration:none; border-bottom:1px solid var(--line2); padding-bottom:2px}
+.quiet:hover{color:var(--t1)}
+.facts{
+  margin-top:44px; padding-top:18px; border-top:1px solid var(--line);
+  display:grid; grid-template-columns:repeat(3,auto); justify-content:start; gap:0 32px;
+  font-size:11px; color:var(--t3); line-height:1.5;
+}
+.facts b{display:block; font-size:13px; font-weight:600; color:var(--t1); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+
+/* text entrance */
+.in{opacity:0; transform:translateY(10px); animation:rise .8s cubic-bezier(.2,.7,.1,1) forwards}
+.in.d1{animation-delay:.05s}.in.d2{animation-delay:.14s}.in.d3{animation-delay:.24s}.in.d4{animation-delay:.34s}.in.d5{animation-delay:.44s}.in.d6{animation-delay:.5s}
+@keyframes rise{to{opacity:1; transform:none}}
+.appwrap.in{animation-duration:1s; animation-delay:.2s}
+
+footer.foot{height:44px; display:flex; align-items:center; justify-content:space-between; font-size:11px; color:var(--t4); border-top:1px solid var(--line)}
+footer.foot span{display:flex; align-items:center; gap:8px}
+footer.foot .k{font-variant-numeric:tabular-nums}
+
+/* ---------- app window ---------- */
+.appwrap{position:relative; width:100%; justify-self:end}
+.appbox{position:relative; width:100%}
+.app{
+  --W:920px; --H:620px;
+  position:absolute; left:0; top:0; width:var(--W); height:var(--H); transform-origin:0 0;
+  border-radius:12px; overflow:hidden;
+  background:#0C0B12;
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.6),
+    0 1px 0 rgba(255,255,255,.06) inset,
+    0 30px 60px -20px rgba(0,0,0,.85),
+    0 60px 120px -40px rgba(0,0,0,.7);
+  font-size:11px; color:var(--t1);
+  font-variant-numeric:tabular-nums;
+  display:grid; grid-template-rows:34px 1fr;
+}
+.chrome{
+  display:flex; align-items:center; gap:14px; padding:0 12px;
+  background:#111018; border-bottom:1px solid var(--line);
+}
+.lights{display:flex; gap:7px}
+.lights i{width:10px; height:10px; border-radius:50%; background:#2B2935; box-shadow:0 0 0 .5px rgba(255,255,255,.08) inset}
+.lights i:nth-child(1){background:#E2645C}.lights i:nth-child(2){background:#DDB043}.lights i:nth-child(3){background:#5CB85C}
+.lights i{filter:saturate(.75) brightness(.9)}
+.url{
+  margin:0 auto; transform:translateX(-30px);
+  height:20px; padding:0 12px; border-radius:6px; background:rgba(255,255,255,.04); border:1px solid var(--line);
+  display:flex; align-items:center; gap:6px; color:var(--t3); font-size:10.5px; letter-spacing:.01em;
+}
+.url svg{width:10px; height:10px; opacity:.6}
+.url b{color:var(--t2); font-weight:500}
+
+.body{display:grid; grid-template-columns:176px 1fr; min-height:0}
+/* sidebar */
+.side{border-right:1px solid var(--line); background:#0A0910; padding:12px 10px; display:flex; flex-direction:column; gap:2px}
+.ws{display:flex; align-items:center; gap:8px; padding:4px 6px 12px; border-bottom:1px solid var(--line); margin-bottom:10px}
+.ws img{width:18px; height:auto}
+.ws div{line-height:1.25}
+.ws b{display:block; font-size:11.5px; font-weight:600}
+.ws small{font-size:9.5px; color:var(--t3)}
+.nav{display:flex; align-items:center; gap:9px; height:27px; padding:0 8px; border-radius:6px; color:var(--t2); font-weight:500; font-size:11.5px}
+.nav svg{width:14px; height:14px; flex:none; stroke:currentColor; fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; opacity:.85}
+.nav .n{margin-left:auto; font-size:10px; color:var(--t4)}
+.nav.on{background:rgba(255,255,255,.06); color:var(--t1)}
+.nav.on .n{color:var(--t3)}
+.sgroup{margin:14px 8px 6px; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--t4); font-weight:600}
+.job{display:flex; align-items:center; gap:8px; height:25px; padding:0 8px; border-radius:6px; font-size:11px; color:var(--t2)}
+.job i{width:6px; height:6px; border-radius:2px; background:var(--t4)}
+.job.on{color:var(--t1)} .job.on i{background:var(--violet2)}
+.side .agent{margin-top:auto; border:1px solid var(--line); border-radius:8px; padding:9px 10px; font-size:10px; color:var(--t3); line-height:1.45}
+.side .agent b{display:flex; align-items:center; gap:6px; color:var(--t1); font-weight:600; font-size:10.5px; margin-bottom:2px}
+.side .agent b i{width:6px; height:6px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px rgba(91,192,143,.15)}
+
+/* main */
+.main{display:grid; grid-template-rows:auto auto auto 1fr; min-height:0; min-width:0}
+.mhead{padding:14px 16px 0; display:flex; justify-content:space-between; align-items:flex-start}
+.crumb{font-size:10px; color:var(--t3); display:flex; gap:6px}
+.crumb span{color:var(--t4)}
+.mhead h2{margin-top:5px; font-size:16px; font-weight:600; letter-spacing:-.015em}
+.mhead h2 span{color:var(--t3); font-weight:500}
+.meta{margin-top:5px; display:flex; gap:12px; font-size:10.5px; color:var(--t3)}
+.meta i{font-style:normal; color:var(--t4)}
+.hbtns{display:flex; gap:6px; align-items:center}
+.tag{font-size:9px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--t3); border:1px dashed rgba(255,255,255,.18); border-radius:4px; padding:3px 6px}
+.hbtn{height:24px; padding:0 10px; border-radius:6px; border:1px solid var(--line2); display:flex; align-items:center; font-size:10.5px; font-weight:600; color:var(--t2)}
+.hbtn.pr{background:var(--violet); border-color:transparent; color:#fff}
+.tabs{display:flex; gap:18px; padding:0 16px; margin-top:12px; border-bottom:1px solid var(--line)}
+.tabs div{height:30px; display:flex; align-items:center; gap:6px; font-size:11px; color:var(--t3); font-weight:500; border-bottom:1.5px solid transparent; margin-bottom:-1px}
+.tabs div.on{color:var(--t1); border-color:var(--t1)}
+.tabs div small{font-size:9.5px; color:var(--t4)}
+
+/* board */
+.board{position:relative; margin:12px 16px 0; height:222px}
+.cols{position:absolute; inset:0; display:grid; grid-template-columns:repeat(5,1fr); gap:8px}
+.col{border-radius:8px; background:rgba(255,255,255,.018); border:1px solid rgba(255,255,255,.05)}
+.colh{height:30px; display:flex; align-items:center; gap:7px; padding:0 10px; font-size:10.5px; font-weight:600; color:var(--t2)}
+.colh i{width:7px; height:7px; border-radius:50%; border:1.5px solid currentColor; opacity:.7}
+.colh .c{margin-left:auto; color:var(--t4); font-weight:500; font-size:10px}
+.colh .c.bump{color:var(--t1); transition:none}
+.cards{position:absolute; left:0; top:30px; right:0; bottom:0}
+.card{
+  position:absolute; left:0; top:0; width:var(--cw); height:56px;
+  border-radius:7px; background:#15141D; border:1px solid rgba(255,255,255,.075);
+  box-shadow:0 1px 0 rgba(255,255,255,.035) inset, 0 2px 6px -2px rgba(0,0,0,.6);
+  padding:8px 8px 0 9px;
+  transition:transform .75s cubic-bezier(.25,.8,.15,1), opacity .4s ease, border-color .3s, background .3s;
+  will-change:transform; cursor:default;
+}
+.card.moving{z-index:5; box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 14px 28px -10px rgba(0,0,0,.9)}
+.card.focus{border-color:rgba(140,124,255,.55); background:#17152A}
+.card .r1{display:flex; align-items:center; gap:7px}
+.av{width:20px; height:20px; border-radius:50%; flex:none; display:grid; place-items:center; font-size:8.5px; font-weight:700; letter-spacing:.02em; color:#fff}
+.card .nm{font-size:11px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0; letter-spacing:-.005em}
+.ring{position:relative; width:24px; height:24px; flex:none}
+.ring svg{width:24px; height:24px; transform:rotate(-90deg)}
+.ring circle{fill:none; stroke-width:2.2}
+.ring .tr{stroke:rgba(255,255,255,.09)}
+.ring b{position:absolute; inset:0; display:grid; place-items:center; font-size:8.5px; font-weight:700}
+.st{margin-top:6px; display:flex; align-items:center; gap:6px; font-size:9.8px; color:var(--t3); white-space:nowrap}
+.st i{width:6px; height:6px; border-radius:50%; background:var(--t4); flex:none}
+.st.live i{background:var(--coral); animation:pulse 1.2s ease-in-out infinite}
+.st.live{color:var(--t1)}
+.st.ok i{background:var(--ok)} .st.ok{color:var(--t2)}
+.st.v i{background:var(--violet2)}
+.st.signed{color:var(--ok)} .st.signed i{background:var(--ok)}
+@keyframes pulse{50%{opacity:.35}}
+
+/* bottom panels */
+.lower{display:grid; grid-template-columns:1.18fr 1fr; gap:10px; margin:10px 16px 16px; min-height:0}
+.panel{border:1px solid var(--line); border-radius:9px; background:#0E0D15; display:flex; flex-direction:column; min-height:0; overflow:hidden; contain:layout paint}
+.ph{height:32px; flex:none; display:flex; align-items:center; gap:8px; padding:0 12px; border-bottom:1px solid var(--line); font-size:10.5px; font-weight:600}
+.ph .rec{width:7px; height:7px; border-radius:50%; background:var(--coral); animation:pulse 1.2s infinite}
+.ph .rec.off{background:var(--t4); animation:none}
+.ph .mut{color:var(--t3); font-weight:500}
+.ph .rt{margin-left:auto; color:var(--t3); font-weight:500; display:flex; align-items:center; gap:8px}
+.wave{display:flex; align-items:center; gap:1.5px; height:12px}
+.wave i{display:block; width:2px; height:100%; border-radius:1px; background:var(--violet2); transform-origin:center; transform:scaleY(.2); transition:transform .12s}
+.tx{flex:1; padding:10px 12px 8px; display:flex; flex-direction:column; gap:7px; overflow:hidden}
+.ln{display:grid; grid-template-columns:52px 1fr; gap:8px; font-size:10.8px; line-height:1.45; transition:opacity .3s}
+.ln .who{font-size:9.5px; font-weight:600; color:var(--t3); padding-top:1px; letter-spacing:.01em}
+.ln.ai .who{color:var(--violet2)}
+.ln .t{color:var(--t1)}
+.ln.cand .t{color:var(--t2)}
+.ln .t.typing::after{content:""; display:inline-block; width:1.5px; height:11px; margin-left:1px; background:var(--t1); vertical-align:-2px; animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ln.log{grid-template-columns:52px 1fr auto}
+.ln.log .v{color:var(--t1); font-weight:600}
+.ln.log .t{color:var(--t2)}
+.kos{flex:none; display:flex; gap:6px; padding:0 12px 10px; flex-wrap:wrap}
+.ko{display:inline-flex; align-items:center; gap:5px; height:20px; padding:0 8px 0 6px; border-radius:5px; border:1px solid var(--line); font-size:9.8px; color:var(--t3); transition:color .3s, border-color .3s, background .3s}
+.ko svg{width:10px; height:10px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; opacity:.5}
+.ko.done{color:var(--t1); border-color:rgba(91,192,143,.35); background:rgba(91,192,143,.06)}
+.ko.done svg{stroke:var(--ok); opacity:1}
+
+/* candidate detail */
+.ch{padding:10px 12px; display:flex; align-items:center; gap:9px; border-bottom:1px solid var(--line); flex:none}
+.ch .av{width:26px; height:26px; font-size:10px}
+.ch .who b{display:block; font-size:12px; font-weight:600}
+.ch .who small{font-size:9.8px; color:var(--t3)}
+.ch .ring{margin-left:auto; width:30px; height:30px}
+.ch .ring svg{width:30px; height:30px}
+.ch .ring b{font-size:10px}
+.band{font-size:9.5px; font-weight:600; color:var(--violet2); margin-left:-2px}
+.steps{padding:4px 12px; display:flex; flex-direction:column}
+.step{display:grid; grid-template-columns:14px 92px 1fr; align-items:center; gap:8px; height:24.5px; border-bottom:1px solid rgba(255,255,255,.045); font-size:10.5px}
+.step:last-child{border-bottom:0}
+.step .dot{width:9px; height:9px; border-radius:50%; border:1.5px solid var(--t4); transition:all .3s}
+.step .lb{color:var(--t3); transition:color .3s}
+.step .val{justify-self:end; color:var(--t4); display:flex; align-items:center; gap:6px; white-space:nowrap}
+.step.now .dot{border-color:var(--coral); background:rgba(240,135,95,.25)}
+.step.now .lb{color:var(--t1)}
+.step.done .dot{border-color:var(--ok); background:var(--ok)}
+.step.done .lb{color:var(--t2)}
+.step.done .val{color:var(--t1)}
+.chip{display:inline-flex; align-items:center; gap:4px; height:18px; padding:0 7px; border-radius:4px; font-size:9.5px; font-weight:600; letter-spacing:.01em}
+.chip.int{background:rgba(255,255,255,.05); border:1px solid var(--line2); color:var(--t1)}
+.chip.int i{font-style:normal; color:var(--t3); font-weight:500}
+.chip.suit{background:rgba(140,124,255,.14); color:#C6BEFF; border:1px solid rgba(140,124,255,.35)}
+.chip.sig{background:rgba(91,192,143,.12); color:var(--ok); border:1px solid rgba(91,192,143,.35)}
+.pop{opacity:0; transform:scale(.92); transition:opacity .35s, transform .45s cubic-bezier(.2,.9,.2,1.2)}
+.pop.on{opacity:1; transform:none}
+.sigline{font-family:"Instrument Serif",serif; font-style:italic; font-size:14px; color:var(--t1); letter-spacing:.01em; min-width:10px; display:inline-block}
+.sigline.typing::after{content:""; display:inline-block; width:1px; height:12px; background:var(--t2); margin-left:1px; vertical-align:-1px; animation:blink .9s steps(1) infinite}
+
+/* score breakdown popover (hover) */
+.tip{
+  position:absolute; z-index:20; width:196px; pointer-events:none;
+  background:#1A1924; border:1px solid rgba(255,255,255,.12); border-radius:9px;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.95);
+  padding:10px 11px 9px; font-size:10px; color:var(--t2);
+  opacity:0; transform:translateY(4px); transition:opacity .16s, transform .2s;
+}
+.tip.on{opacity:1; transform:none}
+.tip .tt{display:flex; justify-content:space-between; align-items:baseline; color:var(--t1); font-weight:600; font-size:11px; margin-bottom:8px}
+.tip .tt span{font-size:9.5px; color:var(--violet2)}
+.tip .row{display:grid; grid-template-columns:70px 1fr 34px; gap:8px; align-items:center; height:17px}
+.tip .bar{height:3px; border-radius:2px; background:rgba(255,255,255,.08); overflow:hidden}
+.tip .bar i{display:block; height:100%; background:var(--violet2); border-radius:2px}
+.tip .row b{justify-self:end; color:var(--t1); font-weight:600}
+.tip .ft{margin-top:7px; padding-top:7px; border-top:1px solid var(--line); display:flex; justify-content:space-between; color:var(--t3)}
+.tip .ft b{color:var(--ok); font-weight:600}
+
+.fade{transition:opacity .45s ease}
+.fade.out{opacity:0}
+
+.hint{margin-top:10px; font-size:10.5px; color:var(--t4); text-align:right; letter-spacing:.01em}
+
+/* ---------- responsive ---------- */
+@media (max-height:760px) and (min-width:761px){
+  header.top{height:60px}
+  h1{margin-top:16px; font-size:clamp(36px,4.1vw,58px)}
+  .sub{margin-top:16px}
+  .ctas{margin-top:24px}
+  .facts{margin-top:28px; padding-top:14px}
+  .stage{padding:0 0 12px}
+  .hint{display:none}
+}
+@media (max-width:1100px) and (min-width:761px){
+  .facts{display:none}
+}
+@media (max-width:760px){
+  header.top{height:60px}
+  .top-meta .hide-m{display:none}
+  .stage{grid-template-columns:1fr; gap:36px; padding:16px 0 32px; align-items:start}
+  .copy{max-width:none}
+  h1{font-size:clamp(34px,10vw,44px)}
+  .facts{grid-template-columns:repeat(3,auto); gap:0 20px}
+  .btn{height:44px}
+  .hint{display:none}
+  footer.foot{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .in{animation:none; opacity:1; transform:none}
+  .card,.pop,.ko,.step .dot,.fade{transition:none}
+  .st.live i,.ph .rec{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+
+<main class="cover">
+  <header class="top">
+    <a class="logo" href="../../index.html" aria-label="HYRIX home">
+      <img class="m" src="../../assets/brand/mark.png" alt="">
+      <img class="w" src="../../assets/brand/wordmark.png" alt="HYRIX">
+    </a>
+    <nav class="top-meta">
+      <span class="hide-m">AI hiring, end to end</span>
+      <a href="../../index.html">Enter site</a>
+    </nav>
+  </header>
+
+  <section class="stage">
+    <div class="copy">
+      <div class="eyebrow in d1"><i></i>AI hiring, end to end</div>
+      <h1>
+        <span class="l in d2">Hire the right people,</span>
+        <span class="l in d3">with one <em>AI.</em></span>
+      </h1>
+      <p class="sub in d4">HYRIXAI reads, calls, tests and interviews every candidate, all the way to a signed offer. Watch the 90-second story.</p>
+      <div class="ctas in d5">
+        <a class="btn p" href="../../index.html">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6c0 .5.5.8.9.5l7.2-4.8c.4-.3.4-.8 0-1L5.9 2.7c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg>
+          Play the film <span class="dur">1:30</span>
+        </a>
+        <a class="btn s" href="../../index.html">Scroll at my own pace</a>
+      </div>
+      <a class="quiet in d6" href="../../index.html">Enter without sound</a>
+      <div class="facts in d6">
+        <div><b>0–100</b>résumé match</div>
+        <div><b>≤ 8 min</b>voice pre-screen</div>
+        <div><b>≤ 30 min</b>voice interview</div>
+      </div>
+    </div>
+
+    <div class="appwrap in" id="appwrap">
+      <div class="appbox" id="appbox">
+        <div class="app" id="app" role="img" aria-label="HYRIX app: the pipeline for Senior Backend Engineer, with candidates moving from Applied to Offer while HYRIXAI calls, tests and interviews them.">
+          <div class="chrome">
+            <div class="lights"><i></i><i></i><i></i></div>
+            <div class="url">
+              <svg viewBox="0 0 10 10"><rect x="2" y="4.5" width="6" height="4.5" rx="1" fill="currentColor"/><path d="M3.3 4.5V3.3a1.7 1.7 0 013.4 0v1.2" stroke="currentColor" fill="none" stroke-width="1"/></svg>
+              app.hyrix.ai/<b>jobs/senior-backend-engineer</b>
+            </div>
+          </div>
+          <div class="body">
+            <aside class="side">
+              <div class="ws"><img src="../../assets/brand/mark.png" alt=""><div><b>Talent team</b><small>Workspace</small></div></div>
+              <div class="nav"><svg viewBox="0 0 16 16"><path d="M2.5 7 8 2.5 13.5 7v6.5h-11z"/></svg>Overview</div>
+              <div class="nav on"><svg viewBox="0 0 16 16"><rect x="2.5" y="4.5" width="11" height="9" rx="1.5"/><path d="M6 4.5V3h4v1.5"/></svg>Jobs<span class="n">6</span></div>
+              <div class="nav"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.6-2.5 2.6-4 5-4s4.4 1.5 5 4"/></svg>Candidates<span class="n">2,418</span></div>
+              <div class="nav"><svg viewBox="0 0 16 16"><path d="M4 2.5h2l1 3-1.5 1a7 7 0 003.9 3.9l1-1.5 3 1v2a1.5 1.5 0 01-1.6 1.5A11 11 0 012.5 4.1 1.5 1.5 0 014 2.5z"/></svg>Calls<span class="n">38</span></div>
+              <div class="nav"><svg viewBox="0 0 16 16"><path d="M3.5 2.5h9v11h-9z"/><path d="M6 6h4M6 8.5h4M6 11h2"/></svg>Assessments</div>
+              <div class="nav"><svg viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>Interviews</div>
+              <div class="nav"><svg viewBox="0 0 16 16"><path d="M4 2.5h5.5l2.5 2.5v8.5H4z"/><path d="M6 10.5c1-1.5 1.6-1.4 2 0s1.2.6 2-.5"/></svg>Offers</div>
+              <div class="nav"><svg viewBox="0 0 16 16"><path d="M3 3.5h10M3 6.5h10M3 9.5h6M3 12.5h4"/></svg>Audit log</div>
+              <div class="sgroup">Open roles</div>
+              <div class="job on"><i></i>Senior Backend Eng.</div>
+              <div class="job"><i></i>Product Designer</div>
+              <div class="job"><i></i>Data Analyst</div>
+              <div class="agent"><b><i></i>HYRIXAI is working</b><span id="agentLine">3 calls live · 12 tests running</span></div>
+            </aside>
+
+            <section class="main">
+              <div class="mhead">
+                <div>
+                  <div class="crumb">Jobs <span>/</span> Engineering <span>/</span> JD-2041</div>
+                  <h2>Senior Backend Engineer <span>· 1,000 applicants</span></h2>
+                  <div class="meta"><span>Bengaluru</span><i>·</i><span>Office 3 days/week</span><i>·</i><span>₹42,00,000 / year</span><i>·</i><span>Min. 5 yrs</span></div>
+                </div>
+                <div class="hbtns"><span class="tag">Sample</span><span class="hbtn">Share</span><span class="hbtn pr">Review queue · 4</span></div>
+              </div>
+              <div class="tabs">
+                <div class="on">Pipeline</div><div>Candidates <small>1,000</small></div><div>Questions</div><div>Activity</div><div>Settings</div>
+              </div>
+
+              <div class="board" id="board">
+                <div class="cols">
+                  <div class="col"><div class="colh"><i style="color:#9A98A6"></i>Applied<span class="c" data-c="0">642</span></div></div>
+                  <div class="col"><div class="colh"><i style="color:#B57BD8"></i>Pre-screen<span class="c" data-c="1">211</span></div></div>
+                  <div class="col"><div class="colh"><i style="color:#8C7CFF"></i>Assessment<span class="c" data-c="2">98</span></div></div>
+                  <div class="col"><div class="colh"><i style="color:#F0875F"></i>Interview<span class="c" data-c="3">41</span></div></div>
+                  <div class="col"><div class="colh"><i style="color:#5BC08F"></i>Offer<span class="c" data-c="4">8</span></div></div>
+                </div>
+                <div class="cards fade" id="cards"></div>
+                <div class="tip" id="tip"></div>
+              </div>
+
+              <div class="lower fade" id="lower">
+                <div class="panel">
+                  <div class="ph">
+                    <span class="rec" id="rec"></span><span id="pTitle">Live call</span><span class="mut" id="pSub">Pre-screen · Aanya Sharma</span>
+                    <span class="rt"><span class="wave" id="wave"></span><span id="pTime">01:52</span></span>
+                  </div>
+                  <div class="tx" id="tx"></div>
+                  <div class="kos" id="kos">
+                    <span class="ko" data-k="0"><svg viewBox="0 0 10 10"><path d="M2 5.2 4 7l4-4.2"/></svg>Right to work</span>
+                    <span class="ko" data-k="1"><svg viewBox="0 0 10 10"><path d="M2 5.2 4 7l4-4.2"/></svg>Min. 5 yrs exp.</span>
+                    <span class="ko" data-k="2"><svg viewBox="0 0 10 10"><path d="M2 5.2 4 7l4-4.2"/></svg>Office 3 days/week</span>
+                    <span class="ko" data-k="3"><svg viewBox="0 0 10 10"><path d="M2 5.2 4 7l4-4.2"/></svg>Notice 30 days</span>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="ch">
+                    <span class="av" style="background:#5A4FD6">AS</span>
+                    <div class="who"><b>Aanya Sharma</b><small>8 yrs · Bengaluru · Notice 30 days</small></div>
+                    <span class="ring" id="dRing"></span><span class="band">Strong</span>
+                  </div>
+                  <div class="steps" id="steps">
+                    <div class="step done" data-s="0"><i class="dot"></i><span class="lb">Résumé match</span><span class="val">92 / 100</span></div>
+                    <div class="step" data-s="1"><i class="dot"></i><span class="lb">Pre-screen call</span><span class="val" data-v="1">—</span></div>
+                    <div class="step" data-s="2"><i class="dot"></i><span class="lb">Assessment</span><span class="val" data-v="2">—</span></div>
+                    <div class="step" data-s="3"><i class="dot"></i><span class="lb">AI interview</span><span class="val" data-v="3">—</span></div>
+                    <div class="step" data-s="4"><i class="dot"></i><span class="lb">Expert review</span><span class="val" data-v="4">—</span></div>
+                    <div class="step" data-s="5"><i class="dot"></i><span class="lb">Offer</span><span class="val" data-v="5">—</span></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div class="hint">Hover a candidate to see how the score was built</div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Every automated decision is logged. Borderline results go to a person.</span>
+    <span class="k">Sample data</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- fit the fixed-size app window into its column ---------- */
+  const app = $('#app'), box = $('#appbox'), wrap = $('#appwrap');
+  const AW = 920, AH = 620;
+  function fit() {
+    const mobile = innerWidth <= 760;
+    const w = wrap.clientWidth;
+    let s = w / AW;
+    if (!mobile) {
+      const hint = $('.hint').offsetHeight ? 26 : 0;
+      const headH = document.querySelector('header.top').offsetHeight;
+      const availH = innerHeight - headH - 44 - 36 - hint;
+      s = Math.min(s, Math.max(0.4, availH / AH));
+    }
+    s = Math.min(s, 1.05);
+    app.style.transform = `scale(${s})`;
+    box.style.height = (AH * s) + 'px';
+    box.style.width = (AW * s) + 'px';
+    box.style.marginLeft = 'auto';
+  }
+  fit(); addEventListener('resize', fit);
+  document.fonts && document.fonts.ready.then(fit);
+
+  /* ---------- data ---------- */
+  const COLW = (AW - 176 - 32 - 4 * 8) / 5;     // 136
+  const PAD = 6, CH = 56, GAP = 6;
+  const BAND = s => s >= 80 ? '#8C7CFF' : s >= 60 ? '#B57BD8' : '#F0875F';
+  const BANDN = s => s >= 80 ? 'Strong' : s >= 60 ? 'Good' : 'Fair';
+  const CAND = {
+    aanya:  {n:'Aanya Sharma', i:'AS', c:'#5A4FD6', s:92, b:[37,27,19,9]},
+    rahul:  {n:'Rahul Mehta',  i:'RM', c:'#3D6E8F', s:77, b:[31,22,16,8]},
+    neha:   {n:'Neha Gupta',   i:'NG', c:'#8A4E7C', s:74, b:[30,21,15,8]},
+    priya:  {n:'Priya Iyer',   i:'PI', c:'#7A5A3A', s:81, b:[33,24,16,8]},
+    arjun:  {n:'Arjun Nair',   i:'AN', c:'#3F6B55', s:68, b:[27,20,14,7]},
+    kabir:  {n:'Kabir Singh',  i:'KS', c:'#6B4A8F', s:63, b:[25,19,12,7]},
+    sara:   {n:'Sara Khan',    i:'SK', c:'#9A4F4A', s:86, b:[35,25,17,9]},
+    dev:    {n:'Dev Patel',    i:'DP', c:'#4A5E9A', s:71, b:[28,21,15,7]},
+    vikram: {n:'Vikram Rao',   i:'VR', c:'#5C6B3A', s:88, b:[35,26,18,9]},
+    ishaan: {n:'Ishaan Bose',  i:'IB', c:'#4E7A86', s:90, b:[36,26,19,9]},
+  };
+  const INIT = [
+    ['neha',0,'Résumé scored'],['priya',0,'Résumé scored'],['arjun',0,'Résumé scored'],
+    ['aanya',1,'Calling…','live'],['rahul',1,'Passed 3/3','ok'],
+    ['sara',2,'Assessing','v'],['dev',2,'Submitted','ok'],
+    ['vikram',3,'Awaiting review'],
+    ['ishaan',4,'Signed','signed'],
+  ];
+  const COUNT0 = [642,211,98,41,8];
+
+  function ring(s, size = 24, r = 9.6) {
+    const C = 2 * Math.PI * r, col = BAND(s);
+    return `<svg viewBox="0 0 ${size} ${size}"><circle class="tr" cx="${size/2}" cy="${size/2}" r="${r}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${col}" stroke-linecap="round" stroke-dasharray="${(C*s/100).toFixed(2)} ${C.toFixed(2)}"/></svg><b>${s}</b>`;
+  }
+  $('#dRing').innerHTML = ring(92, 30, 12.4);
+
+  /* ---------- board state ---------- */
+  const cardsEl = $('#cards');
+  let cards = {}, cols = [[],[],[],[],[]], counts = COUNT0.slice();
+  const cntEls = $$('.colh .c');
+
+  function makeCard(key, col, st, cls) {
+    const d = CAND[key], el = document.createElement('div');
+    el.className = 'card' + (key === 'aanya' ? ' focus' : '');
+    el.style.setProperty('--cw', (COLW - PAD * 2) + 'px');
+    el.innerHTML = `<div class="r1"><span class="av" style="background:${d.c}">${d.i}</span><span class="nm">${d.n}</span><span class="ring">${ring(d.s)}</span></div><div class="st ${cls||''}"><i></i><span>${st}</span></div>`;
+    el.dataset.k = key;
+    cardsEl.appendChild(el);
+    cards[key] = el;
+    cols[col].push(key);
+    return el;
+  }
+  function pos(key, col, slot) {
+    const x = col * (COLW + 8) + PAD, y = PAD - 2 + slot * (CH + GAP);
+    return `translate(${x}px, ${y}px)`;
+  }
+  function layout() {
+    cols.forEach((list, c) => list.forEach((k, i) => {
+      const el = cards[k];
+      el.style.transform = pos(k, c, i);
+      el.style.opacity = i < 3 ? 1 : 0;
+    }));
+    cntEls.forEach((e, i) => e.textContent = counts[i].toLocaleString('en-IN'));
+  }
+  function status(key, txt, cls) {
+    const st = cards[key].querySelector('.st');
+    st.className = 'st ' + (cls || '');
+    st.querySelector('span').textContent = txt;
+  }
+  function move(key, to, txt, cls) {
+    const from = cols.findIndex(l => l.includes(key));
+    cols[from] = cols[from].filter(k => k !== key);
+    cols[to].unshift(key);
+    counts[from]--; counts[to]++;
+    const el = cards[key];
+    el.classList.add('moving');
+    setTimeout(() => el.classList.remove('moving'), 800);
+    if (txt) status(key, txt, cls);
+    layout();
+    [from, to].forEach(i => { cntEls[i].classList.add('bump'); setTimeout(() => cntEls[i].classList.remove('bump'), 500); });
+  }
+  function resetBoard() {
+    cardsEl.innerHTML = ''; cards = {}; cols = [[],[],[],[],[]]; counts = COUNT0.slice();
+    INIT.forEach(a => makeCard(...a));
+    layout();
+  }
+
+  /* ---------- live panel ---------- */
+  const tx = $('#tx'), wave = $('#wave'), pTime = $('#pTime');
+  for (let i = 0; i < 14; i++) wave.appendChild(document.createElement('i'));
+  const bars = [...wave.children];
+  let speaking = 0, clock = null, secs = 0, timers = [];
+  const T = (ms, fn) => timers.push(setTimeout(fn, ms));
+  function setMode(title, sub, live, startSecs) {
+    $('#pTitle').textContent = title; $('#pSub').textContent = sub;
+    $('#rec').classList.toggle('off', !live);
+    wave.style.visibility = live ? 'visible' : 'hidden';
+    clearInterval(clock);
+    if (startSecs != null) {
+      secs = startSecs; const fmt = () => pTime.textContent = String(Math.floor(secs/60)).padStart(2,'0') + ':' + String(secs%60).padStart(2,'0');
+      fmt(); if (live) clock = setInterval(() => { secs++; fmt(); }, 1000);
+    } else pTime.textContent = '';
+  }
+  function line(who, cls, text, speed = 26) {
+    const el = document.createElement('div');
+    el.className = 'ln ' + cls;
+    el.innerHTML = `<span class="who">${who}</span><span class="t"></span>`;
+    tx.appendChild(el);
+    while (tx.children.length > 4) tx.firstChild.remove();
+    const t = el.querySelector('.t');
+    if (RM || !speed) { t.textContent = text; return; }
+    t.classList.add('typing'); speaking = cls === 'ai' ? 1 : 0.6;
+    let i = 0;
+    const iv = setInterval(() => {
+      i += 1; t.textContent = text.slice(0, i);
+      if (i >= text.length) { clearInterval(iv); t.classList.remove('typing'); speaking = 0; }
+    }, speed);
+    timers.push(iv);
+  }
+  function logLine(label, text, val) {
+    const el = document.createElement('div');
+    el.className = 'ln log';
+    el.innerHTML = `<span class="who">${label}</span><span class="t">${text}</span><span class="v">${val}</span>`;
+    el.style.opacity = 0; tx.appendChild(el);
+    while (tx.children.length > 4) tx.firstChild.remove();
+    requestAnimationFrame(() => requestAnimationFrame(() => el.style.opacity = 1));
+  }
+  // waveform: only transforms
+  let ph = 0;
+  (function tick() {
+    ph += 0.22;
+    bars.forEach((b, i) => {
+      const a = speaking ? (0.25 + Math.abs(Math.sin(ph + i * 0.9) * Math.cos(ph * 0.6 + i * 0.35)) * 0.8 * speaking) : 0.15;
+      b.style.transform = `scaleY(${a.toFixed(3)})`;
+    });
+    if (!RM) requestAnimationFrame(tick);
+  })();
+
+  const ko = i => $(`.ko[data-k="${i}"]`).classList.add('done');
+  const stepEl = i => $(`.step[data-s="${i}"]`);
+  const stepNow = i => { stepEl(i).classList.add('now'); };
+  const stepDone = (i, html) => { const s = stepEl(i); s.classList.remove('now'); s.classList.add('done'); if (html != null) s.querySelector('.val').innerHTML = html; };
+  function resetPanels() {
+    tx.innerHTML = '';
+    $$('.ko').forEach(k => k.classList.remove('done'));
+    $$('.step').forEach((s, i) => { if (i) { s.className = 'step'; s.querySelector('.val').textContent = '—'; } });
+    $('#kos').style.display = '';
+  }
+
+  /* ---------- the story (≈14 s) ---------- */
+  function sig(el, text, done) {
+    if (RM) { el.textContent = text; done && done(); return; }
+    el.classList.add('typing'); let i = 0;
+    const iv = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length) { clearInterval(iv); el.classList.remove('typing'); done && done(); } }, 70);
+    timers.push(iv);
+  }
+  function offerHTML() { return `<span style="color:var(--t3)">₹42,00,000</span><span class="sigline" id="sig"></span><span class="chip sig pop" id="sigChip">Signed</span>`; }
+
+  function story() {
+    timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = [];
+    resetBoard(); resetPanels();
+    $('#cards').classList.remove('out'); $('#lower').classList.remove('out');
+    $('#agentLine').textContent = '3 calls live · 12 tests running';
+
+    // 1 · pre-screen voice call
+    setMode('Live call', 'Pre-screen · Aanya Sharma', true, 112);
+    stepNow(1);
+    ko(1);
+    T(500,  () => line('HYRIXAI', 'ai', 'Do you have the right to work in India?'));
+    T(1700, () => line('Aanya', 'cand', "Yes, I'm an Indian citizen."));
+    T(2500, () => ko(0));
+    T(2400, () => move('neha', 1, 'Calling…', 'live'));
+    T(2700, () => line('HYRIXAI', 'ai', 'The role is Bengaluru, office 3 days a week. Does that work?', 22));
+    T(3600, () => move('rahul', 2, 'Assessing', 'v'));
+    T(4150, () => line('Aanya', 'cand', 'Yes. And my notice period is 30 days.'));
+    T(5050, () => { ko(2); ko(3); });
+    T(4600, () => { const k = 'kabir'; makeCard(k, 0, 'Résumé scored'); cols[0] = cols[0].filter(x => x !== k); cols[0].unshift(k); counts[0]++; const el = cards[k]; el.style.transition = 'none'; el.style.opacity = 0; el.style.transform = pos(k,0,0) + ' translateY(-6px)'; requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ''; layout(); })); });
+
+    // 2 · assessment with integrity monitoring
+    T(5600, () => {
+      stepDone(1, '3/3 knock-outs <span style="color:var(--t3)">· 6:48</span>');
+      move('aanya', 2, 'Assessing', 'v');
+      setMode('Assessment', 'MCQ · coding · written · spoken', false, null);
+      $('#kos').style.display = 'none';
+      tx.innerHTML = ''; stepNow(2);
+    });
+    T(5900, () => logLine('MCQ', 'Distributed systems, 20 questions', '18 / 20'));
+    T(6250, () => logLine('Coding', 'Rate limiter in Go, hidden tests', '6 / 6'));
+    T(6200, () => move('vikram', 4, 'Offer sent', 'v'));
+    T(6600, () => logLine('Spoken', 'Explain a past outage you owned', 'Done'));
+    T(6950, () => logLine('Integrity', 'Camera, tab focus, paste events', '100'));
+    T(7150, () => stepDone(2, '84 <span class="chip int pop" id="intChip"><i>Integrity</i> 100</span>'));
+    T(7250, () => $('#intChip') && $('#intChip').classList.add('on'));
+
+    // 3 · AI voice interview
+    T(7700, () => {
+      move('aanya', 3, 'Interviewing', 'live');
+      setMode('AI interview', 'Voice · Aanya Sharma', true, 1120);
+      tx.innerHTML = ''; stepNow(3);
+    });
+    T(7900, () => line('HYRIXAI', 'ai', 'Orders traffic grows 10x. How would you shard the table?', 22));
+    T(8300, () => move('sara', 3, 'Interviewing', 'live'));
+    T(9250, () => line('Aanya', 'cand', 'By customer ID, with a lookup service for hot tenants.', 22));
+
+    // 4 · expert verdict
+    T(10600, () => {
+      stepDone(3, '27 min <span style="color:var(--t3)">· sent to review</span>');
+      setMode('Expert review', 'R. Menon, Engineering', false, null);
+      line('R. Menon', 'cand', 'Clear on trade-offs. Strong system design.', 0);
+      status('aanya', 'Suitable', 'ok');
+      stepNow(4);
+    });
+    T(11000, () => { stepDone(4, '<span class="chip suit pop" id="suit">Suitable</span>'); requestAnimationFrame(() => $('#suit').classList.add('on')); });
+
+    // 5 · offer signed
+    T(11500, () => {
+      move('aanya', 4, 'Offer sent', 'v');
+      stepNow(5); stepEl(5).querySelector('.val').innerHTML = offerHTML();
+      line('Offer', 'cand', '₹42,00,000 / year · start 3 Feb', 0);
+    });
+    T(12100, () => sig($('#sig'), 'Aanya Sharma', () => {
+      $('#sigChip').classList.add('on'); stepDone(5);
+      status('aanya', 'Signed', 'signed');
+      $('#agentLine').textContent = 'Offer signed · logged 14:02';
+    }));
+
+    // loop
+    T(14600, () => { $('#cards').classList.add('out'); $('#lower').classList.add('out'); });
+    T(15100, story);
+  }
+
+  function finalFrame() {
+    resetBoard(); resetPanels();
+    move('neha', 1, 'Calling…', 'live'); move('rahul', 2, 'Assessing', 'v');
+    move('vikram', 4, 'Offer sent', 'v'); move('sara', 3, 'Interviewing', 'live');
+    move('aanya', 4, 'Signed', 'signed');
+    $$('.ko').forEach(k => k.classList.add('done'));
+    setMode('Live call', 'Pre-screen · Aanya Sharma', false, 408);
+    line('HYRIXAI', 'ai', 'Do you have the right to work in India?', 0);
+    line('Aanya', 'cand', "Yes, I'm an Indian citizen.", 0);
+    line('HYRIXAI', 'ai', 'The role is Bengaluru, office 3 days a week. Does that work?', 0);
+    line('Aanya', 'cand', 'Yes. And my notice period is 30 days.', 0);
+    stepDone(1, '3/3 knock-outs <span style="color:var(--t3)">· 6:48</span>');
+    stepDone(2, '84 <span class="chip int pop on"><i>Integrity</i> 100</span>');
+    stepDone(3, '27 min <span style="color:var(--t3)">· sent to review</span>');
+    stepDone(4, '<span class="chip suit pop on">Suitable</span>');
+    stepDone(5, offerHTML());
+    $('#sig').textContent = 'Aanya Sharma'; $('#sigChip').classList.add('on');
+  }
+
+  if (RM) finalFrame(); else story();
+
+  /* ---------- hover: score breakdown ---------- */
+  const tip = $('#tip'), board = $('#board');
+  const PARTS = [['Skills', 40], ['Experience', 30], ['Domain', 20], ['Extras', 10]];
+  cardsEl.addEventListener('mouseover', e => {
+    const c = e.target.closest('.card'); if (!c) return;
+    const d = CAND[c.dataset.k];
+    tip.innerHTML = `<div class="tt">${d.n}<span>${d.s} · ${BANDN(d.s)}</span></div>` +
+      PARTS.map(([l, m], i) => `<div class="row"><span>${l}</span><span class="bar"><i style="width:${d.b[i]/m*100}%"></i></span><b>${d.b[i]}/${m}</b></div>`).join('') +
+      `<div class="ft"><span>Knock-outs</span><b>3 / 3 passed</b></div>`;
+    const br = board.getBoundingClientRect(), cr = c.getBoundingClientRect(), s = br.width / (AW - 32);
+    let x = (cr.left - br.left) / s, y = (cr.bottom - br.top) / s + 6;
+    x = Math.min(x, (AW - 32) - 200);
+    if (y > 150) y = (cr.top - br.top) / s - 150;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    tip.classList.add('on');
+  });
+  cardsEl.addEventListener('mouseleave', () => tip.classList.remove('on'));
+  cardsEl.addEventListener('mouseout', e => { if (!e.relatedTarget || !e.relatedTarget.closest('.card')) tip.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>

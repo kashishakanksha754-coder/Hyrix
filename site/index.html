@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" class="gated">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HYRIXAI: One AI for the whole hiring journey</title>
+  <meta name="description" content="HYRIXAI reads every résumé, runs the voice pre-screen, the assessment and the interview, and brings your experts in, so your shortlist is ready by morning with every decision on the record.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HYRIXAI">
+  <meta property="og:title" content="HYRIXAI: One AI for the whole hiring journey">
+  <meta property="og:description" content="Read. Call. Assess. Interview. Review. Offer. With your team in control.">
+  <meta property="og:image" content="https://hyrixai-cinematic.vercel.app/assets/brand/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Instrument+Serif:ital@0;1&display=swap">
+
+  <script>/* theme: set html[data-theme] before first paint (default dark); toggles are [data-theme-toggle] */
+    (function () {
+      var d = document.documentElement, t = 'dark', LBL = { dark: 'Switch to light theme', light: 'Switch to dark theme' };
+      try { var s = localStorage.getItem('hyrix-theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      d.setAttribute('data-theme', t);
+      var timer = 0;
+      function sync() {
+        var cur = d.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', cur === 'light' ? '#F7F6F1' : '#000000');
+        var bs = document.querySelectorAll('[data-theme-toggle]');
+        for (var i = 0; i < bs.length; i++) {
+          bs[i].setAttribute('aria-pressed', cur === 'light' ? 'true' : 'false');
+          bs[i].setAttribute('aria-label', LBL[cur]);
+          var l = bs[i].querySelector('[data-theme-label]'); if (l) l.textContent = LBL[cur];
+        }
+      }
+      function set(n) {
+        n = n === 'light' ? 'light' : 'dark';
+        if (n === d.getAttribute('data-theme')) return;
+        d.classList.add('theme-anim'); clearTimeout(timer);
+        timer = setTimeout(function () { d.classList.remove('theme-anim'); }, 420);
+        d.setAttribute('data-theme', n);
+        try { localStorage.setItem('hyrix-theme', n); } catch (e) {}
+        sync();
+        try { window.dispatchEvent(new CustomEvent('hyrix:theme', { detail: { theme: n } })); } catch (e) {}
+      }
+      window.HyrixTheme = { get: function () { return d.getAttribute('data-theme'); }, set: set,
+        toggle: function () { set(d.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); } };
+      document.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest && e.target.closest('[data-theme-toggle]');
+        if (b) { e.preventDefault(); window.HyrixTheme.toggle(); }
+      });
+      sync();
+      document.addEventListener('DOMContentLoaded', sync);
+    })();</script>
+  <script>/* skip the gate before first paint when ?gate=0 */
+    if (/[?&]gate=0(&|$)/.test(location.search)) document.documentElement.className = 'no-gate';</script>
+  <noscript><style>#gate{display:none!important}html.gated{overflow:auto!important}</style></noscript>
+
+  <link rel="stylesheet" href="css/base.css?v=20261201174234">
+  <link rel="stylesheet" href="css/beats.css?v=20261201174234">
+  <link rel="stylesheet" href="css/intro.css?v=20261201174234">
+  <link rel="stylesheet" href="css/cover.css?v=20261201174234">
+  <link rel="stylesheet" href="css/leads.css?v=20261201174234">
+  <link rel="stylesheet" href="css/assistant.css?v=20261201174234">
+</head>
+<body>
+  <a class="skip-link" href="#finale">Skip the film</a>
+
+  <!-- Entry gate -->
+  <div id="gate" class="ig" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-line">
+    <div class="ig-scene cv">
+      <div class="ig-top">
+        <span class="ig-mark ig-in" style="--d:.05s" aria-hidden="true"><span class="brand-lockup"><img class="brand-mark on-dark" src="assets/brand/mark.png" alt="" width="36" height="34"><img class="brand-word on-dark" src="assets/brand/wordmark.png" alt="HYRIX" width="80" height="16"><img class="brand-mark on-light" src="assets/brand/mark-light.png" alt="" width="36" height="34"><img class="brand-word on-light" src="assets/brand/wordmark-light.png" alt="HYRIX" width="80" height="16"></span></span>
+        <span class="ig-top-r ig-in" style="--d:.2s"><button type="button" class="theme-toggle ig-theme" id="theme-toggle-gate" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><g class="ico-sun"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g><path class="ico-moon" d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></span>
+      </div>
+
+      <main class="cv-main">
+        <section class="cv-copy">
+          <p class="cv-eyebrow cv-in" style="--d:.08s"><span class="cv-tagmark" aria-hidden="true"></span>Listen in on a pre-screen<span class="cv-eb-sep" aria-hidden="true"></span><span class="cv-eb-n">AI hiring, end to end</span></p>
+          <h1 id="gate-title" class="cv-title" aria-label="Hire the right people, with one AI.">
+            <span class="cv-tl"><span class="cv-tw">Hire</span> <span class="cv-tw">the</span> <span class="cv-tw">right</span> <span class="cv-tw">people,</span></span>
+            <span class="cv-tl cv-grad"><span class="cv-tw">with</span> <span class="cv-tw">one</span> <span class="cv-tw cv-tserif">AI.</span></span>
+          </h1>
+          <p id="gate-line" class="cv-sub cv-in" style="--d:.36s">HYRIXAI <b>reads, calls, tests and interviews</b> every candidate, all the way to a <b>signed offer</b>. Watch the 90-second story.</p>
+          <div class="ig-actions cv-in" style="--d:.48s">
+            <button type="button" class="ig-btn ig-play" data-gate="play" autofocus>
+              <span class="ig-play-clip" aria-hidden="true"><span class="ig-sheen"></span><span class="ig-load"></span></span>
+              <span class="ig-play-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg></span>
+              <span class="gate-play-label">Play the film</span>
+              <span class="ig-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="ig-btn ig-ghost" data-gate="sound">Scroll at my own pace</button>
+          </div>
+          <ol class="cv-ledger cv-in" style="--d:.62s" aria-label="What happens on the call">
+            <li class="cv-on"><span class="cv-lk">01 · Call</span><b>≤ 8 min</b><span class="cv-lt">AI voice pre-screen</span><i></i></li>
+            <li><span class="cv-lk">02 · Check</span><b>3 knock-outs</b><span class="cv-lt">asked in plain words</span><i></i></li>
+            <li><span class="cv-lk">03 · Log</span><b>Every answer</b><span class="cv-lt">kept for your review</span><i></i></li>
+          </ol>
+        </section>
+
+        <section class="cv-stagewrap cv-in" style="--d:.3s" aria-label="Sample AI pre-screen call">
+          <div class="cv-stage" id="cv-stage" aria-hidden="true">
+            <div class="cv-card cv-call" id="cv-call">
+              <div class="cv-ch">
+                <div class="cv-ch-l"><span class="cv-live"><i></i><span id="cv-liveTxt">Live</span></span><span>AI pre-screen</span></div>
+                <div style="display:flex;align-items:center;gap:10px"><span class="cv-tag">Sample</span><span class="cv-timer" id="cv-timer">00:04</span></div>
+              </div>
+              <div class="cv-role"><b>Senior Backend Engineer</b> · Bengaluru · ₹42,00,000 / year</div>
+              <div class="cv-people">
+                <div class="cv-who cv-who-ai" id="cv-pAI"><div class="cv-av"><img src="assets/brand/mark.png" alt=""></div><div class="cv-n"><b>HYRIX</b><span>AI interviewer</span></div></div>
+                <div class="cv-who cv-who-c" id="cv-pC"><div class="cv-av"><img src="assets/brand/avatar-candidate.jpg" alt=""></div><div class="cv-n"><b>Aanya Sharma</b><span>Candidate</span></div></div>
+              </div>
+              <div class="cv-wave"><canvas id="cv-wave"></canvas></div>
+              <div class="cv-tx" id="cv-tx"><div class="cv-txl" id="cv-txl"></div></div>
+              <div class="cv-ctrl">
+                <button type="button" class="cv-rb cv-mute" id="cv-mute" aria-label="Hover to pause the call" tabindex="-1">
+                  <svg class="cv-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>
+                  <svg class="cv-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M4 4l16 16"/></svg>
+                </button>
+                <span class="cv-rb cv-end"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3.2 14.6c-.4-.4-.4-1 0-1.4 4.8-4.4 12.8-4.4 17.6 0 .4.4.4 1 0 1.4l-1.9 1.9c-.3.3-.9.4-1.3.1l-2.2-1.5c-.3-.2-.4-.5-.4-.8V12c-2-.6-4-.6-6 0v2.3c0 .3-.1.6-.4.8l-2.2 1.5c-.4.3-1 .2-1.3-.1z"/></svg></span>
+                <span class="cv-hint" id="cv-hint">Hover the mic to pause</span>
+                <span class="cv-q"><i><s style="height:4px"></s><s style="height:7px"></s><s style="height:10px"></s></i>HD voice · ≤ 8 min</span>
+              </div>
+            </div>
+            <div class="cv-card cv-side cv-ko">
+              <div class="cv-ko-t"><b>Knock-out checks</b><span id="cv-koN">0/3</span></div>
+              <div class="cv-chk" id="cv-k0"><span class="cv-bx"><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.5L10 3.4"/></svg></span>Right to work<span class="cv-ev">Citizen</span></div>
+              <div class="cv-chk" id="cv-k1"><span class="cv-bx"><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.5L10 3.4"/></svg></span>Min. 3 years<span class="cv-ev">6 yrs</span></div>
+              <div class="cv-chk" id="cv-k2"><span class="cv-bx"><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.5L10 3.4"/></svg></span>Office 3 days/week<span class="cv-ev">Yes</span></div>
+              <div class="cv-noted" id="cv-noted"><small>Noted</small><p id="cv-notedTxt"><span class="cv-ph">Listening for notice and salary…</span></p></div>
+            </div>
+            <div class="cv-card cv-res" id="cv-res">
+              <small><i></i>Call ended · 06:48</small>
+              <h3>Pre-screen passed</h3>
+              <div class="cv-sc"><b>87</b><span>Strong</span></div>
+              <div class="cv-bar"><i></i></div>
+              <div class="cv-nx"><span>Next step</span><b>→ Assessment</b></div>
+              <div class="cv-lg">Decision logged · invite sent</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="cv-foot cv-in" style="--d:.7s">
+        <div class="cv-steps"><span>Résumé</span><span class="on">Pre-screen call</span><span>Assessment</span><span>Interview</span><span>Expert review</span><span>Offer</span></div>
+        <div>Sample data</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#film" aria-label="HYRIX, back to the start"><span class="brand-lockup"><img class="brand-mark on-dark" src="assets/brand/mark.png" alt="" width="36" height="34"><img class="brand-word on-dark" src="assets/brand/wordmark.png" alt="HYRIX" width="80" height="16"><img class="brand-mark on-light" src="assets/brand/mark-light.png" alt="" width="36" height="34"><img class="brand-word on-light" src="assets/brand/wordmark-light.png" alt="HYRIX" width="80" height="16"></span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#film">The story</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="nav-sound" id="sound-toggle" aria-pressed="false" aria-label="Sound">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+          <g class="snd-on"><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g>
+          <g class="snd-off"><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g>
+        </svg>
+      </button>
+      <button type="button" class="theme-toggle nav-theme" id="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><g class="ico-sun"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g><path class="ico-moon" d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-secondary btn-sm nav-signin" data-href="login" href="https://uat.hyrixai.com/login">Sign in</a>
+      <button type="button" class="btn btn-primary btn-sm" data-action="trial">Start free</button>
+      <button type="button" class="nav-menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="nav-menu" id="nav-menu" hidden>
+      <a href="#film">The story</a>
+      <a href="#pricing">Pricing</a>
+      <a data-href="login" href="https://uat.hyrixai.com/login">Sign in</a>
+      <button type="button" class="nav-menu-theme" id="theme-toggle-menu" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme">
+        <span class="theme-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><g class="ico-sun"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g><path class="ico-moon" d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span data-theme-label>Switch to light theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- The film: a tall scroll section with a pinned stage -->
+    <section id="film" aria-label="The story: how HYRIXAI runs the hiring journey" style="height:950vh">
+      <div class="stage">
+        <video id="film-video" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+        <canvas id="ambient" aria-hidden="true"></canvas>
+        <div class="grade" aria-hidden="true"></div>
+        <div id="beats"></div>
+        <div id="kcap-ghost" class="kcap-layer" aria-hidden="true"></div>
+        <div id="kcap" class="kcap-layer" aria-hidden="true"></div>
+        <div id="caption" aria-live="polite"><p class="caption-line"></p></div>
+        <nav id="chapters" aria-label="Chapters"></nav>
+        <div class="scroll-cue" aria-hidden="true"><span>Scroll to begin</span><i></i></div>
+        <button type="button" id="auto-toggle" class="auto-toggle" aria-pressed="false" hidden>
+          <span class="auto-ico" aria-hidden="true">
+            <svg class="i-play" viewBox="0 0 24 24" width="14" height="14"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+          </span>
+          <span class="auto-label">Play film</span>
+          <span class="auto-progress" aria-hidden="true"><i></i></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="finale"></section>
+  </main>
+
+  <script src="js/config.js?v=20261201174234"></script>
+  <script src="js/audio.js?v=20261201174234"></script>
+  <script src="js/ambient.js?v=20261201174234"></script>
+  <script src="js/beats.js?v=20261201174234"></script>
+  <script src="js/cover.js?v=20261201174234"></script>
+  <script src="js/leads.js?v=20261201174234"></script>
+  <script src="js/assistant.js?v=20261201174234"></script>
+  <script src="js/main.js?v=20261201174234"></script>
+</body>
+</html>

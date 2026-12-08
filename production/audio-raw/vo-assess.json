@@ -1,0 +1,22 @@
+{
+  "audio_id": 437397337306146,
+  "trace_id": "3c685a16-6605-4906-aa46-a335f7ed9364",
+  "status": "finish",
+  "audio_url": "https://media.pixverse.ai/pixverse/audio/tts/437397337306146.mp3",
+  "duration": 6,
+  "file_size": 91000,
+  "format": "mp3",
+  "sample_rate": 44100,
+  "bitrate": 128000,
+  "channel": 1,
+  "voice": {
+    "voice_id": "minimax_english_trustworth_man",
+    "provider_voice_id": "English_Trustworth_Man",
+    "name": "Trustworthy Man",
+    "provider": "minimax"
+  },
+  "model": "speech-2.8-hd",
+  "language_code": "en",
+  "credits": 2,
+  "local_path": "/private/tmp/claude-501/-Users-kashish-hyrix-new-website--ak/accdf231-dc03-4e6f-9098-82e92f9621f5/scratchpad/raw/vo-assess.mp3"
+}

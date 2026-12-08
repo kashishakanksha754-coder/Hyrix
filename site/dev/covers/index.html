@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYRIX · Cover options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap">
+<style>
+  :root { --ink: #0E0C1A; --ink-2: #5b5870; --line: rgba(14,12,26,.1); --violet: #5B4CF5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F7F6F1; color: var(--ink); font-family: Montserrat, system-ui, sans-serif; }
+  header { max-width: 1320px; margin: 0 auto; padding: 48px 24px 8px; }
+  h1 { margin: 0; font-size: 32px; letter-spacing: -.02em; }
+  header p { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; }
+  main { max-width: 1320px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 28px; }
+  .opt { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px -34px rgba(40,30,90,.35); }
+  .frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #111; }
+  .frame iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .meta { padding: 16px 18px 18px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .meta b { font-size: 16px; } .meta span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+  .meta a { flex: none; font-weight: 600; font-size: 14px; color: #fff; background: var(--violet); padding: 10px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+  @media (max-width: 640px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>Cover page: 5 options</h1><p>Live previews, each animating. Open one to see it full screen, and to try it at phone size.</p></header>
+<main id="grid"></main>
+<script>
+  var OPTS = [
+    ['v1.html', '1 · The Recruiter’s Desk', 'Editorial and warm: real résumé papers get read, highlighted, annotated, stamped and signed.'],
+    ['v2.html', '2 · Command Center', 'Crisp dark product UI: a working mini HYRIX app; candidates move through the pipeline live.'],
+    ['v3.html', '3 · The Funnel, in Data', 'Swiss grid: 1,000 applicants flow through each stage as a live data diagram down to the hire.'],
+    ['v4.html', '4 · The Call', 'Voice-first: a live AI pre-screen call with waveform, transcript and knock-out checks.'],
+    ['v5.html', '5 · The Hiring Machine', 'Bold poster: résumés travel through a crafted machine and come out as signed offers.']
+  ];
+  var grid = document.getElementById('grid');
+  OPTS.forEach(function (o) {
+    var el = document.createElement('article'); el.className = 'opt';
+    el.innerHTML = '<div class="frame"><iframe src="' + o[0] + '" loading="lazy" title="' + o[1] + '"></iframe></div>' +
+      '<div class="meta"><div><b>' + o[1] + '</b><span>' + o[2] + '</span></div><a href="' + o[0] + '" target="_blank" rel="noopener">Open full screen →</a></div>';
+    grid.appendChild(el);
+  });
+  function fit() { document.querySelectorAll('.frame').forEach(function (f) { f.firstChild.style.transform = 'scale(' + (f.clientWidth / 1440) + ')'; }); }
+  window.addEventListener('resize', fit); window.addEventListener('load', fit); fit();
+</script>
+</body>
+</html>

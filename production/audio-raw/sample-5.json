@@ -1,0 +1,22 @@
+{
+  "audio_id": 437397378780380,
+  "trace_id": "94579f6f-ce15-44b8-877c-147a7a4c5d54",
+  "status": "finish",
+  "audio_url": "https://media.pixverse.ai/pixverse/audio/tts/437397378780380.mp3",
+  "duration": 4,
+  "file_size": 56727,
+  "format": "mp3",
+  "sample_rate": 44100,
+  "bitrate": 128000,
+  "channel": 1,
+  "voice": {
+    "voice_id": "minimax_english_compelling_lady1",
+    "provider_voice_id": "English_compelling_lady1",
+    "name": "Compelling Lady",
+    "provider": "minimax"
+  },
+  "model": "speech-2.8-hd",
+  "language_code": "en",
+  "credits": 2,
+  "local_path": "/private/tmp/claude-501/-Users-kashish-hyrix-new-website--ak/accdf231-dc03-4e6f-9098-82e92f9621f5/scratchpad/raw/sample-5.mp3"
+}
